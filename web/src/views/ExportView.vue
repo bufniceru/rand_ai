@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
+import { Button as UiButton } from "@/components/ui/button";
 import type { AnalysisPayload } from "../types";
 
 defineProps<{
@@ -18,7 +20,7 @@ defineEmits<{
       <div><p class="eyebrow">Portable results</p><h2>Export analysis</h2></div>
       <p>Save auditable metadata and every compact statistics table as CSV files.</p>
     </header>
-    <article class="export-card">
+    <UiCard as="article" class="export-card">
       <div class="export-icon">ZIP</div>
       <div>
         <h3>Draws statistics archive</h3>
@@ -32,10 +34,10 @@ defineEmits<{
           {{ analysis.dataset.drawCount.toLocaleString() }} draws
         </p>
       </div>
-      <button class="button primary" :disabled="exporting" type="button" @click="$emit('export')">
+      <UiButton variant="domain" class="button primary" :disabled="exporting" type="button" @click="$emit('export')">
         {{ exporting ? "Exporting…" : "Save ZIP archive" }}
-      </button>
-    </article>
+      </UiButton>
+    </UiCard>
     <p v-if="exportMessage" class="export-message">{{ exportMessage }}</p>
   </section>
 </template>

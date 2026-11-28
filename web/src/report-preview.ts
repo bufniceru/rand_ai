@@ -1,7 +1,9 @@
 import { createApp, h, nextTick, ref } from "vue";
 import LatestDrawComparisonView from "./views/LatestDrawComparisonView.vue";
 import type { AnalysisPayload } from "./types";
-import "./styles.css";
+import "./design-system.css";
+import { initializeColorTemplateRuntime } from "./lib/colorTemplates";
+import { initializeAppearance } from "./lib/appearance";
 
 declare global {
   interface Window {
@@ -14,12 +16,16 @@ declare global {
 const analysis = ref<AnalysisPayload | null>(null);
 
 window.renderDrawComparisonPreview = async (payload: AnalysisPayload) => {
+  await rendererReady;
   analysis.value = payload;
   await nextTick();
   document.documentElement.dataset.reportReady = "true";
 };
 
-createApp({
+async function bootstrap() {
+  initializeColorTemplateRuntime();
+  await initializeAppearance();
+  createApp({
   setup() {
     return () =>
       analysis.value
@@ -27,3 +33,5 @@ createApp({
         : h("p", "Preparing report preview...");
   },
 }).mount("#app");
+}
+const rendererReady = bootstrap();

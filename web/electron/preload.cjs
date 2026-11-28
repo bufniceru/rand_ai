@@ -1,6 +1,8 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
 contextBridge.exposeInMainWorld("randAiDesktop", {
+  getAppearanceMode: () => ipcRenderer.invoke("appearance:get"),
+  setAppearanceMode: (mode) => ipcRenderer.invoke("appearance:set", mode),
   openDataset: () => ipcRenderer.invoke("dataset:open"),
   getRecentDatasets: () => ipcRenderer.invoke("dataset:recent-list"),
   openRecentDataset: (path) => ipcRenderer.invoke("dataset:recent-open", path),

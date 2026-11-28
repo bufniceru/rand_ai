@@ -114,7 +114,7 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
   min-width: 0;
   margin-top: 10px;
   padding-top: 9px;
-  border-top: 1px solid var(--monokai-border, #c8d8e7);
+  border-top: 1px solid var(--viz-border, #c8d8e7);
   break-inside: avoid;
 }
 
@@ -128,13 +128,13 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
 
 .efficacy-comparison-chart h3 {
   margin: 0;
-  color: var(--monokai-fg, #173d64);
+  color: var(--viz-fg, #173d64);
   font-size: 13px;
 }
 
 .efficacy-comparison-chart header small,
 .efficacy-comparison-chart > p {
-  color: var(--monokai-muted, #687d92);
+  color: var(--viz-muted, #687d92);
   font-size: 10px;
   font-weight: 750;
 }
@@ -159,7 +159,7 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
 .efficacy-chart-label {
   min-width: 0;
   overflow: hidden;
-  color: var(--monokai-muted, #496984);
+  color: var(--viz-muted, #496984);
   font-size: 10px;
   font-weight: 800;
   text-overflow: ellipsis;
@@ -169,7 +169,7 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
 .efficacy-chart-label b {
   display: inline-block;
   width: 25px;
-  color: var(--monokai-cyan, #3377b2);
+  color: var(--viz-cyan, #3377b2);
   font-size: 9px;
 }
 
@@ -177,10 +177,10 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
   position: relative;
   height: 15px;
   overflow: hidden;
-  border: 1px solid var(--monokai-border, #c8d8e7);
+  border: 1px solid var(--viz-border, #c8d8e7);
   background: color-mix(
     in srgb,
-    var(--monokai-deep, #eef4f9) 82%,
+    var(--viz-deep, #eef4f9) 82%,
     transparent
   );
 }
@@ -191,7 +191,7 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
   top: -1px;
   bottom: -1px;
   width: 0;
-  border-left: 1px dashed var(--monokai-yellow, #9b6e00);
+  border-left: 1px dashed var(--viz-yellow, #9b6e00);
   pointer-events: none;
 }
 
@@ -201,19 +201,19 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
   top: 2px;
   bottom: 2px;
   min-width: 1px;
-  background: var(--monokai-cyan, #3377b2);
+  background: var(--viz-cyan, #3377b2);
 }
 
 .is-ahead .efficacy-chart-bar {
-  background: var(--monokai-green, #2d7b3f);
+  background: var(--viz-green, #2d7b3f);
 }
 
 .is-behind .efficacy-chart-bar {
-  background: var(--monokai-pink, #bd2a5a);
+  background: var(--viz-pink, #bd2a5a);
 }
 
 .is-tied .efficacy-chart-bar {
-  background: var(--monokai-cyan, #3377b2);
+  background: var(--viz-cyan, #3377b2);
 }
 
 .efficacy-chart-bar.is-zero {
@@ -222,7 +222,7 @@ function accessibleLabel(row: EfficacyChartRow, index: number): string {
 }
 
 .efficacy-comparison-chart li > strong {
-  color: var(--monokai-fg, #173d64);
+  color: var(--viz-fg, #173d64);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   text-align: right;

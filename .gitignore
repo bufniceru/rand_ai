@@ -46,6 +46,7 @@ wheels/
 # Node, Vite, and Electron dependencies/build output
 # -----------------------------------------------------------------------------
 **/node_modules/
+.cache/
 web/dist/
 web/electron-package/
 *.tsbuildinfo

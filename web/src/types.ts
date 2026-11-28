@@ -744,7 +744,11 @@ export interface PossibleDrawNumberRequest {
   state: PossibleDrawNumberState;
 }
 
+export type AppearanceMode = "light" | "dark" | "custom";
+
 export interface DesktopApi {
+  getAppearanceMode(): Promise<AppearanceMode>;
+  setAppearanceMode(mode: AppearanceMode): Promise<AppearanceMode>;
   openDataset(): Promise<DatasetSelection | null>;
   getRecentDatasets(): Promise<RecentDataset[]>;
   openRecentDataset(path: string): Promise<DatasetSelection>;

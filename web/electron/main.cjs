@@ -971,7 +971,8 @@ function buildApplicationMenu() {
 
 function createWindow() {
   const storedTemplate = loadStoredColorTemplate();
-  const storedBackground = storedTemplate?.colors?.["application.background"];
+  const mode = loadAppearanceMode();
+  const storedBackground = mode === "custom" ? storedTemplate?.colors?.["application.background"] : mode === "dark" ? "#171717" : "#fafafa";
   mainWindow = new BrowserWindow({
     title: "Rand AI",
     width: 1480,
@@ -1022,11 +1023,35 @@ ipcMain.handle("strategy-plugins:set", (_event, requestedStrategyIds) => {
   );
 });
 
+function appearancePreferencesPath() {
+  return path.join(app.getPath("userData"), "appearance.json");
+}
+
+function loadAppearanceMode() {
+  try {
+    const mode = JSON.parse(fs.readFileSync(appearancePreferencesPath(), "utf8")).mode;
+    if (["light", "dark", "custom"].includes(mode)) return mode;
+  } catch (error) {
+    if (error?.code !== "ENOENT") console.warn("Could not load appearance:", error);
+  }
+  return loadStoredColorTemplate() ? "custom" : "light";
+}
+
+ipcMain.handle("appearance:get", () => loadAppearanceMode());
+ipcMain.handle("appearance:set", async (_event, mode) => {
+  if (!["light", "dark", "custom"].includes(mode)) throw new Error("Unknown appearance mode.");
+  await writeJsonAtomically(appearancePreferencesPath(), { mode });
+  const background = mode === "custom" ? loadStoredColorTemplate()?.colors?.["application.background"] ?? "#fafafa" : mode === "dark" ? "#171717" : "#fafafa";
+  if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setBackgroundColor(background.slice(0, 7));
+  return mode;
+});
+
 ipcMain.handle("color-template:get", () => loadStoredColorTemplate());
 
 ipcMain.handle("color-template:apply", async (_event, requestedTemplate) => {
   const template = validatedColorTemplate(requestedTemplate);
   await writeJsonAtomically(colorTemplatePreferencesPath(), template);
+  await writeJsonAtomically(appearancePreferencesPath(), { mode: "custom" });
   if (mainWindow && !mainWindow.isDestroyed()) {
     const background = template.colors["application.background"];
     if (typeof background === "string") mainWindow.setBackgroundColor(background.slice(0, 7));

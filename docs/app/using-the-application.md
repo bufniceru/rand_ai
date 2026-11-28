@@ -12,10 +12,14 @@ The active dataset remains selected until another dataset is opened. Press
 
 ## Navigation and report configuration
 
-The main navigation exposes enabled report views. The workspace tabs provide
-related tables, highlights, generated grids, portfolio tools, possible-draw
-tools, and the draw-history editor. The **View** menu offers keyboard shortcuts
-for frequently used tabs.
+The left sidebar provides workspaces for statistics, highlights, predictions,
+portfolio tools, Possible Draw, and Draw History. Select **Statistics** to
+show its enabled report links. Collapse the sidebar with its header button or
+**Ctrl+B**; selecting Statistics from the icon rail expands its report list.
+The **View** menu and existing workspace keyboard shortcuts remain available.
+
+Expand **Analysis controls** above a statistics report to change trend bins,
+correlation method, and selected trend numbers, then choose **Apply controls**.
 
 Use **File > Settings** or the **Reports** menu to control which report areas
 are enabled. Disabling a report hides its related navigation entry without
@@ -47,7 +51,8 @@ are included. Only draws with recorded prior predictions are evaluated.
 
 ## Command palette
 
-Press **Ctrl+Shift+P** (or **Cmd+Shift+P**), press **F1**, or choose **View >
+Press **Ctrl+K**, **Ctrl+Shift+P** (or their Cmd equivalents), press **F1**,
+click **Commands** in the header, or choose **View >
 Command Palette…** to search and run application commands. Use the arrow keys
 to select a result, **Enter** to execute it, and **Esc** to close the palette.
 Commands that require analysis remain visible but disabled until a dataset is
@@ -89,10 +94,17 @@ directly.
 
 ## Appearance
 
-The appearance dialog changes the application's color template. Templates can
-be loaded from or saved to JSON, and the selected template is retained in the
-application data directory. Invalid template kinds, schema versions, or color
-values are rejected before application.
+Choose **Light**, **Dark**, or **Custom** in the header. New installations start
+in Light; an existing saved color template starts in Custom. The choice is
+retained between sessions. Switching to Light or Dark preserves the saved
+custom template.
+
+Open **Settings > Color templates…** to edit the current colors. Editing a
+built-in preset creates a Custom draft. Changes preview immediately; **Cancel**
+restores both the previous colors and mode, and **Apply template** saves Custom.
+Templates can be loaded from or saved to JSON. Existing template files remain
+compatible. Invalid kinds, schema versions, or color values are rejected before
+application.
 
 ## Printing, PDF, and ZIP output
 

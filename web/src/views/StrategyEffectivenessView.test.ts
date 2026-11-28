@@ -15,7 +15,7 @@ it("renders zero hits and separate evaluation counts without double-counted aggr
   expect(html).toContain("Random expectation");
   expect(html).not.toContain("All correct implications");
   expect(html).not.toContain('class="all-strategies-summary"');
-  expect(html).toMatch(/<td>1<\/td>\s*<td>3<\/td>\s*<td>3\.000<\/td>/);
+  expect(html.replace(/<!--[\s\S]*?-->/g, "").replace(/<td\b[^>]*>/g, "<td>")).toMatch(/<td>1<\/td>\s*<td>3<\/td>\s*<td>3\.000<\/td>/);
   expect(html).not.toContain("NaN");
 });
 

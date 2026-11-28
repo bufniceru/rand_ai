@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
 import PlotlyChart from "../components/PlotlyChart.vue";
 import type { AnalysisPayload, FigureSpec } from "../types";
 
@@ -18,10 +19,10 @@ defineProps<{
           : "Pearson uses the complete dataset." }}
       </p>
     </header>
-    <article class="chart-card wide"><PlotlyChart :figure="figures.number_correlations" /></article>
+    <UiCard as="article" class="chart-card wide"><PlotlyChart :figure="figures.number_correlations" /></UiCard>
     <div class="chart-grid">
-      <article class="chart-card"><PlotlyChart :figure="figures.space_correlations" /></article>
-      <article class="chart-card"><PlotlyChart :figure="figures.number_space_correlations" /></article>
+      <UiCard as="article" class="chart-card"><PlotlyChart :figure="figures.space_correlations" /></UiCard>
+      <UiCard as="article" class="chart-card"><PlotlyChart :figure="figures.number_space_correlations" /></UiCard>
     </div>
   </section>
 </template>

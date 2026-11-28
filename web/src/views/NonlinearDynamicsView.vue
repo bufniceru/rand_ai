@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
 import { computed } from "vue";
 import DataTable from "../components/DataTable.vue";
 import {
@@ -114,9 +115,9 @@ function percent(value: number): string {
       </article>
     </div>
 
-    <article class="table-card">
+    <UiCard as="article" class="table-card">
       <h3>Auditable metrics</h3>
       <DataTable :table="analysis.tables.nonlinear_dynamics_metrics" :searchable="false" />
-    </article>
+    </UiCard>
   </section>
 </template>

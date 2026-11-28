@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/ui/tabs";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import type { DrawEditorData, DrawEditorEntry, PredictionAuditRecord, StrategyEfficacyRecord, StrategyId } from "./types";
 import DrawNumberHitTooltip from "./components/DrawNumberHitTooltip.vue";
@@ -207,35 +210,34 @@ onMounted(async () => {
           <p v-if="data">{{ data.yamlPath }}</p>
         </div>
         <div class="draw-editor-actions">
-          <button type="button" :disabled="loading || mode !== 'view'" @click="beginAdd">New draw</button>
-          <button type="button" :disabled="!currentDraw || mode !== 'view'" @click="beginEdit">Edit draw</button>
-          <button v-if="mode !== 'view'" type="button" @click="cancelEdit">Cancel</button>
-          <button v-if="mode !== 'view'" class="primary" type="button" :disabled="!canSave || saving" @click="save">
+          <UiButton variant="domain" type="button" :disabled="loading || mode !== 'view'" @click="beginAdd">New draw</UiButton>
+          <UiButton variant="domain" type="button" :disabled="!currentDraw || mode !== 'view'" @click="beginEdit">Edit draw</UiButton>
+          <UiButton variant="domain" v-if="mode !== 'view'" type="button" @click="cancelEdit">Cancel</UiButton>
+          <UiButton variant="domain" v-if="mode !== 'view'" class="primary" type="button" :disabled="!canSave || saving" @click="save">
             {{ saving ? "Saving…" : "Save draw" }}
-          </button>
+          </UiButton>
         </div>
       </header>
 
       <nav class="draw-editor-navigation" aria-label="Draw navigation">
-        <button type="button" :disabled="currentIndex === 0 || mode !== 'view'" @click="navigate(0)">|&lt;</button>
-        <button type="button" :disabled="currentIndex === 0 || mode !== 'view'" @click="navigate(currentIndex - 1)">&lt;</button>
+        <UiButton variant="domain" type="button" :disabled="currentIndex === 0 || mode !== 'view'" @click="navigate(0)">|&lt;</UiButton>
+        <UiButton variant="domain" type="button" :disabled="currentIndex === 0 || mode !== 'view'" @click="navigate(currentIndex - 1)">&lt;</UiButton>
         <label>
           <span>Draw</span>
-          <input
-            :value="currentIndex + 1"
+          <UiInput
+            :model-value="currentIndex + 1"
             type="number"
             min="1"
             :max="draws.length"
             :disabled="mode !== 'view'"
-            @change="navigate(Number(($event.target as HTMLInputElement).value) - 1)"
-          >
+            @change="navigate(Number(($event.target as HTMLInputElement).value) - 1)" />
           <small>of {{ draws.length }}</small>
         </label>
-        <button type="button" :disabled="currentIndex >= draws.length - 1 || mode !== 'view'" @click="navigate(currentIndex + 1)">&gt;</button>
-        <button type="button" :disabled="currentIndex >= draws.length - 1 || mode !== 'view'" @click="navigate(draws.length - 1)">&gt;|</button>
+        <UiButton variant="domain" type="button" :disabled="currentIndex >= draws.length - 1 || mode !== 'view'" @click="navigate(currentIndex + 1)">&gt;</UiButton>
+        <UiButton variant="domain" type="button" :disabled="currentIndex >= draws.length - 1 || mode !== 'view'" @click="navigate(draws.length - 1)">&gt;|</UiButton>
         <label class="draw-date-field">
           <span>Date</span>
-          <input v-if="mode !== 'view'" v-model="editDate" type="date">
+          <UiInput v-if="mode !== 'view'" v-model="editDate" type="date" />
           <strong v-else>{{ currentDraw?.date ?? "—" }}</strong>
         </label>
         <div class="draw-selection-count">
@@ -244,27 +246,12 @@ onMounted(async () => {
         </div>
       </nav>
 
-      <nav class="draw-editor-view-tabs" role="tablist" aria-label="Draw visualization">
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="visualization === 'grid'"
-          :class="{ active: visualization === 'grid' }"
-          @click="visualization = 'grid'"
-        >
-          7×7 Grid
-        </button>
-        <button
-          type="button"
-          role="tab"
-          :aria-selected="visualization === 'circle'"
-          :class="{ active: visualization === 'circle' }"
-          @click="visualization = 'circle'"
-        >
-          PyLotto Circle
-        </button>
-      </nav>
-
+      <Tabs :model-value="visualization" @update:model-value="visualization = $event as DrawVisualization">
+        <TabsList class="draw-editor-view-tabs" aria-label="Draw visualization">
+          <TabsTrigger value="grid">7×7 Grid</TabsTrigger>
+          <TabsTrigger value="circle">PyLotto Circle</TabsTrigger>
+        </TabsList>
+        <TabsContent :value="visualization">
       <section v-if="!loading && data" class="draw-editor-content">
         <div
           v-if="visualization === 'grid'"
@@ -272,7 +259,7 @@ onMounted(async () => {
           role="grid"
           aria-label="Draw numbers in a 7 by 7 grid"
         >
-          <button
+          <UiButton variant="domain"
             v-for="number in 49"
             :key="number"
             type="button"
@@ -287,7 +274,7 @@ onMounted(async () => {
             @click="toggleNumber(number)"
           >
             {{ number }}
-          </button>
+          </UiButton>
         </div>
         <div
           v-else
@@ -301,7 +288,7 @@ onMounted(async () => {
             <strong>{{ currentIndex + 1 }}</strong>
             <small>{{ displayedNumbers.length }} / 6 selected</small>
           </div>
-          <button
+          <UiButton variant="domain"
             v-for="entry in circleNumbers"
             :key="entry.number"
             type="button"
@@ -319,7 +306,7 @@ onMounted(async () => {
             @click="toggleNumber(entry.number)"
           >
             {{ entry.number }}
-          </button>
+          </UiButton>
         </div>
         <div class="draw-editor-summary">
           <span v-if="mode !== 'view'">{{ mode === "add" ? "New draw" : "Editing draw" }}</span>
@@ -359,6 +346,8 @@ onMounted(async () => {
       <section v-else-if="loading" class="dialog-empty-state">
         <strong>Loading draw history…</strong>
       </section>
+        </TabsContent>
+      </Tabs>
       <p v-if="message" class="draw-editor-status success">{{ message }}</p>
       <p v-if="errorMessage" class="draw-editor-status error">{{ errorMessage }}</p>
     </section>

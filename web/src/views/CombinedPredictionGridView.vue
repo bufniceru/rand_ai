@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
 import { computed, nextTick, ref, shallowRef, watch } from "vue";
 import EfficacyComparisonChart from "../components/EfficacyComparisonChart.vue";
 import StrategySelectionPanel from "../components/StrategySelectionPanel.vue";
@@ -622,7 +625,7 @@ function possibleDrawStateLabel(number: number): string {
           class="reference-buttons"
           aria-label="Prediction history navigation"
         >
-          <button
+          <UiButton variant="domain"
             type="button"
             :disabled="referenceOffset >= maximumOffset"
             aria-label="First prediction"
@@ -630,8 +633,8 @@ function possibleDrawStateLabel(number: number): string {
             @click="referenceOffset = maximumOffset"
           >
             ⏮
-          </button>
-          <button
+          </UiButton>
+          <UiButton variant="domain"
             type="button"
             :disabled="referenceOffset >= maximumOffset"
             aria-label="Previous prediction"
@@ -639,14 +642,14 @@ function possibleDrawStateLabel(number: number): string {
             @click="referenceOffset += 1"
           >
             ◀
-          </button>
+          </UiButton>
           <output
             class="prediction-reference-summary"
             :aria-label="`Reference draw ${selectedPrediction.referenceDrawNumber}`"
           >
             <strong>{{ selectedPrediction.referenceDrawNumber }}</strong>
           </output>
-          <button
+          <UiButton variant="domain"
             type="button"
             :disabled="referenceOffset === 0"
             aria-label="Next prediction"
@@ -654,8 +657,8 @@ function possibleDrawStateLabel(number: number): string {
             @click="referenceOffset -= 1"
           >
             ▶
-          </button>
-          <button
+          </UiButton>
+          <UiButton variant="domain"
             type="button"
             :disabled="referenceOffset === 0"
             aria-label="Last prediction"
@@ -663,7 +666,7 @@ function possibleDrawStateLabel(number: number): string {
             @click="referenceOffset = 0"
           >
             ⏭
-          </button>
+          </UiButton>
         </div>
       </div>
     </Teleport>
@@ -686,7 +689,7 @@ function possibleDrawStateLabel(number: number): string {
             <h2 id="prediction-controls-title" class="prediction-controls-title">
               Strategies
             </h2>
-            <button
+            <UiButton variant="domain"
               type="button"
               class="prediction-sidebar-toggle"
               aria-controls="prediction-strategy-sidebar"
@@ -696,7 +699,7 @@ function possibleDrawStateLabel(number: number): string {
               @click="isStrategySidebarExpanded = false"
             >
               «
-            </button>
+            </UiButton>
           </div>
           <div
             class="prediction-control-tablist"
@@ -707,7 +710,7 @@ function possibleDrawStateLabel(number: number): string {
             @keydown.home.prevent="selectControlTabAndFocus('strategies')"
             @keydown.end.prevent="selectControlTabAndFocus('coverage')"
           >
-            <button
+            <UiButton variant="domain"
               id="prediction-control-tab-strategies"
               type="button"
               role="tab"
@@ -718,8 +721,8 @@ function possibleDrawStateLabel(number: number): string {
               @click="selectedControlTab = 'strategies'"
             >
               List
-            </button>
-            <button
+            </UiButton>
+            <UiButton variant="domain"
               id="prediction-control-tab-selection"
               type="button"
               role="tab"
@@ -730,8 +733,8 @@ function possibleDrawStateLabel(number: number): string {
               @click="selectedControlTab = 'selection'"
             >
               Selection
-            </button>
-            <button
+            </UiButton>
+            <UiButton variant="domain"
               id="prediction-control-tab-colors"
               type="button"
               role="tab"
@@ -742,8 +745,8 @@ function possibleDrawStateLabel(number: number): string {
               @click="selectedControlTab = 'colors'"
             >
               Colors
-            </button>
-            <button
+            </UiButton>
+            <UiButton variant="domain"
               id="prediction-control-tab-coverage"
               type="button"
               role="tab"
@@ -754,7 +757,7 @@ function possibleDrawStateLabel(number: number): string {
               @click="selectedControlTab = 'coverage'"
             >
               Report
-            </button>
+            </UiButton>
           </div>
 
         <div
@@ -765,15 +768,15 @@ function possibleDrawStateLabel(number: number): string {
           aria-labelledby="prediction-control-tab-strategies"
         >
           <div class="prediction-strategy-tabs" aria-label="Prediction strategy">
-            <button
+            <UiButton variant="domain"
               type="button"
               :aria-pressed="selectedStrategyId === 'all'"
               :class="{ active: selectedStrategyId === 'all' }"
               @click="selectedStrategyId = 'all'"
             >
               All
-            </button>
-            <button
+            </UiButton>
+            <UiButton variant="domain"
               v-for="(strategy, index) in efficacyRanking"
               :key="strategy.id"
               type="button"
@@ -786,7 +789,7 @@ function possibleDrawStateLabel(number: number): string {
                 <b>#{{ index + 1 }}</b>
                 {{ strategyFullName(strategy) }}
               </span>
-            </button>
+            </UiButton>
           </div>
         </div>
 
@@ -902,7 +905,7 @@ function possibleDrawStateLabel(number: number): string {
         </section>
       </aside>
 
-      <button
+      <UiButton variant="domain"
         v-if="!isStrategySidebarExpanded"
         type="button"
         class="prediction-sidebar-toggle prediction-sidebar-expand-toggle"
@@ -913,7 +916,7 @@ function possibleDrawStateLabel(number: number): string {
         @click="isStrategySidebarExpanded = true"
       >
         »
-      </button>
+      </UiButton>
 
       <div class="prediction-workspace-content">
         <section
@@ -927,7 +930,7 @@ function possibleDrawStateLabel(number: number): string {
                 {{ selectedStrategy ? strategyFullName(selectedStrategy) : "All strategies" }}
               </strong>
             </div>
-            <button
+            <UiButton variant="domain"
               type="button"
               class="prediction-collapsible-toggle"
               :aria-expanded="isNumbersGridExpanded"
@@ -937,7 +940,7 @@ function possibleDrawStateLabel(number: number): string {
               @click="isNumbersGridExpanded = !isNumbersGridExpanded"
             >
               {{ isNumbersGridExpanded ? "«" : "»" }}
-            </button>
+            </UiButton>
           </header>
           <div
             v-show="isNumbersGridExpanded"
@@ -946,7 +949,7 @@ function possibleDrawStateLabel(number: number): string {
           >
             <div class="possible-draw-state-legend" aria-label="Possible Draw number states">
               <span class="candidate"><b>C</b> Candidate</span>
-              <span class="fixed"><b aria-hidden="true">&#128274;</b> Fixed</span>
+              <span class="number-fixed"><b aria-hidden="true">&#128274;</b> Fixed</span>
               <span class="excluded"><b>&times;</b> Excluded</span>
               <small v-if="isLatestPrediction">
                 Click cycles Neutral → Candidate → Fixed; Alt+click excludes.
@@ -1177,14 +1180,14 @@ function possibleDrawStateLabel(number: number): string {
             <div class="efficacy-range-controls">
               <label class="efficacy-count-control">
                 <span>Completed draws to compare</span>
-                <input
+                <UiInput
                   v-model.number="efficacyDrawCount"
                   type="number"
                   min="1"
                   :max="maximumEfficacyDraws"
                   :disabled="maximumEfficacyDraws === 0"
                   @change="normalizeEfficacyDrawCount"
-                />
+                 />
                 <small>Maximum {{ maximumEfficacyDraws }}</small>
               </label>
               <fieldset>
@@ -1211,7 +1214,7 @@ function possibleDrawStateLabel(number: number): string {
                 <span>{{ efficacyRangeLabel }}</span>
               </output>
               <div class="efficacy-retest-control">
-                <button
+                <UiButton variant="domain"
                   type="button"
                   :disabled="
                     selectedEfficacyHistory.length === 0 || isEfficacyRetesting
@@ -1220,7 +1223,7 @@ function possibleDrawStateLabel(number: number): string {
                   @click="retestRandomDataset"
                 >
                   {{ isEfficacyRetesting ? "Retesting…" : "Retest" }}
-                </button>
+                </UiButton>
                 <small>{{ efficacyRandomDatasetLabel }}</small>
               </div>
             </div>
@@ -1237,7 +1240,7 @@ function possibleDrawStateLabel(number: number): string {
               </div>
               <div class="prediction-collapsible-actions">
                 <small>{{ efficacyRanking.length }} enabled strategies</small>
-                <button
+                <UiButton variant="domain"
                   type="button"
                   class="prediction-collapsible-toggle"
                   :aria-expanded="isEfficacyExpanded"
@@ -1247,7 +1250,7 @@ function possibleDrawStateLabel(number: number): string {
                   @click="isEfficacyExpanded = !isEfficacyExpanded"
                 >
                   {{ isEfficacyExpanded ? "«" : "»" }}
-                </button>
+                </UiButton>
               </div>
             </header>
             <div
@@ -1255,47 +1258,47 @@ function possibleDrawStateLabel(number: number): string {
               id="prediction-strategy-efficacy-panel"
             >
               <div class="efficacy-table-wrap">
-                <table>
-                <thead>
-                  <tr>
-                    <th>Strategy name</th>
-                    <th>Tests</th>
-                    <th>Strategy hits</th>
-                    <th>Random mean</th>
-                    <th>Random 95%</th>
-                    <th>Hits/draw</th>
-                    <th>Lift vs mean</th>
-                    <th>Random ≥ result</th>
-                    <th>Result</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr
+                <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Strategy name</TableHead>
+                    <TableHead>Tests</TableHead>
+                    <TableHead>Strategy hits</TableHead>
+                    <TableHead>Random mean</TableHead>
+                    <TableHead>Random 95%</TableHead>
+                    <TableHead>Hits/draw</TableHead>
+                    <TableHead>Lift vs mean</TableHead>
+                    <TableHead>Random ≥ result</TableHead>
+                    <TableHead>Result</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  <TableRow
                     v-for="(strategy, index) in efficacyRanking"
                     :key="strategy.id"
                     :class="efficacyClass(efficacyFor(strategy))"
                   >
-                    <th scope="row">
+                    <TableHead scope="row">
                       <span class="efficacy-rank">#{{ index + 1 }}</span>
                       {{ strategyFullName(strategy) }}
-                    </th>
-                    <td>{{ efficacyFor(strategy)?.evaluatedDraws ?? 0 }}</td>
-                    <td>
+                    </TableHead>
+                    <TableCell>{{ efficacyFor(strategy)?.evaluatedDraws ?? 0 }}</TableCell>
+                    <TableCell>
                       {{ formatHitTotal(efficacyFor(strategy)?.strategyHits ?? 0) }}
-                    </td>
-                    <td>
+                    </TableCell>
+                    <TableCell>
                       {{ formatHitTotal(efficacyFor(strategy)?.randomHits ?? 0) }}
-                    </td>
-                    <td>{{ efficacyRandomRangeLabel }}</td>
-                    <td>
+                    </TableCell>
+                    <TableCell>{{ efficacyRandomRangeLabel }}</TableCell>
+                    <TableCell>
                       {{ (efficacyFor(strategy)?.averageHitsPerDraw ?? 0).toFixed(3) }}
-                    </td>
-                    <td>{{ efficacyDifferenceFor(strategy) }}</td>
-                    <td>{{ randomTailLabel(strategy) }}</td>
-                    <td>{{ efficacyVerdictFor(strategy) }}</td>
-                  </tr>
-                </tbody>
-                </table>
+                    </TableCell>
+                    <TableCell>{{ efficacyDifferenceFor(strategy) }}</TableCell>
+                    <TableCell>{{ randomTailLabel(strategy) }}</TableCell>
+                    <TableCell>{{ efficacyVerdictFor(strategy) }}</TableCell>
+                  </TableRow>
+                </TableBody>
+                </Table>
               </div>
               <EfficacyComparisonChart
                 id="strategy-efficacy-rate-chart"
@@ -1325,7 +1328,7 @@ function possibleDrawStateLabel(number: number): string {
               </div>
               <div class="prediction-collapsible-actions">
                 <small>{{ familyEfficacyRanking.length }} active families</small>
-                <button
+                <UiButton variant="domain"
                   type="button"
                   class="prediction-collapsible-toggle"
                   :aria-expanded="isFamilyEfficacyExpanded"
@@ -1335,7 +1338,7 @@ function possibleDrawStateLabel(number: number): string {
                   @click="isFamilyEfficacyExpanded = !isFamilyEfficacyExpanded"
                 >
                   {{ isFamilyEfficacyExpanded ? "«" : "»" }}
-                </button>
+                </UiButton>
               </div>
             </header>
             <div
@@ -1348,47 +1351,47 @@ function possibleDrawStateLabel(number: number): string {
                 this is not a new family consensus ticket.
               </p>
               <div class="efficacy-table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Family</th>
-                      <th>Strategies</th>
-                      <th>Draws</th>
-                      <th>Evaluations</th>
-                      <th>Pooled hits</th>
-                      <th>Random mean</th>
-                      <th>Random 95%</th>
-                      <th>Hits/evaluation</th>
-                      <th>Lift/evaluation</th>
-                      <th>Random ≥ result</th>
-                      <th>Result</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Family</TableHead>
+                      <TableHead>Strategies</TableHead>
+                      <TableHead>Draws</TableHead>
+                      <TableHead>Evaluations</TableHead>
+                      <TableHead>Pooled hits</TableHead>
+                      <TableHead>Random mean</TableHead>
+                      <TableHead>Random 95%</TableHead>
+                      <TableHead>Hits/evaluation</TableHead>
+                      <TableHead>Lift/evaluation</TableHead>
+                      <TableHead>Random ≥ result</TableHead>
+                      <TableHead>Result</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow
                       v-for="(family, index) in familyEfficacyRanking"
                       :key="family.id"
                       :class="familyEfficacyClass(family)"
                     >
-                      <th scope="row" :title="familyStrategyNames(family)">
+                      <TableHead scope="row" :title="familyStrategyNames(family)">
                         <span class="efficacy-rank">#{{ index + 1 }}</span>
                         {{ family.label }}
-                      </th>
-                      <td :title="familyStrategyNames(family)">
+                      </TableHead>
+                      <TableCell :title="familyStrategyNames(family)">
                         {{ family.strategyCount }}
-                      </td>
-                      <td>{{ family.evaluatedDraws }}</td>
-                      <td>{{ family.evaluations }}</td>
-                      <td>{{ formatHitTotal(family.familyHits) }}</td>
-                      <td>{{ formatHitTotal(family.randomHits) }}</td>
-                      <td>{{ familyRandomRangeLabel(family) }}</td>
-                      <td>{{ family.hitsPerEvaluation.toFixed(3) }}</td>
-                      <td>{{ familyLiftLabel(family) }}</td>
-                      <td>{{ familyRandomTailLabel(family) }}</td>
-                      <td>{{ familyVerdict(family) }}</td>
-                    </tr>
-                  </tbody>
-                </table>
+                      </TableCell>
+                      <TableCell>{{ family.evaluatedDraws }}</TableCell>
+                      <TableCell>{{ family.evaluations }}</TableCell>
+                      <TableCell>{{ formatHitTotal(family.familyHits) }}</TableCell>
+                      <TableCell>{{ formatHitTotal(family.randomHits) }}</TableCell>
+                      <TableCell>{{ familyRandomRangeLabel(family) }}</TableCell>
+                      <TableCell>{{ family.hitsPerEvaluation.toFixed(3) }}</TableCell>
+                      <TableCell>{{ familyLiftLabel(family) }}</TableCell>
+                      <TableCell>{{ familyRandomTailLabel(family) }}</TableCell>
+                      <TableCell>{{ familyVerdict(family) }}</TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
               </div>
               <EfficacyComparisonChart
                 id="family-efficacy-rate-chart"

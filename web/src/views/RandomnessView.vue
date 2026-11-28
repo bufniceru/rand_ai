@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
 import DataTable from "../components/DataTable.vue";
 import PlotlyChart from "../components/PlotlyChart.vue";
 import type { AnalysisPayload, FigureSpec } from "../types";
@@ -18,10 +19,10 @@ defineProps<{
     <aside class="warning-banner">
       A fair lottery does not make any number more likely because of these historical results.
     </aside>
-    <article class="chart-card wide"><PlotlyChart :figure="figures.matching_pairs" /></article>
-    <article class="table-card">
+    <UiCard as="article" class="chart-card wide"><PlotlyChart :figure="figures.matching_pairs" /></UiCard>
+    <UiCard as="article" class="table-card">
       <h3>Randomness diagnostics</h3>
       <DataTable :table="analysis.tables.randomness_diagnostics" :searchable="false" />
-    </article>
+    </UiCard>
   </section>
 </template>

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Button as UiButton } from "@/components/ui/button";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
 import { computed, ref } from "vue";
 import { themeColor } from "../lib/colorTemplates";
 import type {
@@ -202,7 +205,7 @@ function percentage(value: number): string {
       <div class="prediction-analysis-controls">
         <label>
           <span>Strategy</span>
-          <select v-model="selectedStrategyId">
+          <UiSelect v-model="selectedStrategyId">
             <option value="all">All active strategies</option>
             <option
               v-for="strategy in strategyCatalog"
@@ -211,16 +214,16 @@ function percentage(value: number): string {
             >
               {{ strategy.name }}
             </option>
-          </select>
+          </UiSelect>
         </label>
         <label>
           <span>History</span>
-          <select v-model="historyScope">
+          <UiSelect v-model="historyScope">
             <option value="all">All evaluated draws</option>
             <option :value="100">Latest 100</option>
             <option :value="250">Latest 250</option>
             <option :value="500">Latest 500</option>
-          </select>
+          </UiSelect>
         </label>
       </div>
     </header>
@@ -362,7 +365,7 @@ function percentage(value: number): string {
         </li>
       </ul>
       <p v-else>No selected strategy predicted this drawn number.</p>
-      <button type="button" @click="selectedOccurrence = null">Close detail</button>
+      <UiButton variant="domain" type="button" @click="selectedOccurrence = null">Close detail</UiButton>
     </section>
 
     <section class="prediction-number-summary">
@@ -376,39 +379,39 @@ function percentage(value: number): string {
         </div>
       </header>
       <div class="prediction-summary-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Number</th>
-              <th>Times drawn</th>
-              <th>Draws predicted</th>
-              <th>Coverage</th>
-              <th>Strategy hits</th>
-              <th>Most frequent successful strategies</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in numberSummary" :key="row.number">
-              <th scope="row"><span>{{ row.number }}</span></th>
-              <td>{{ row.drawn }}</td>
-              <td>{{ row.predictedOccurrences }}</td>
-              <td>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Number</TableHead>
+              <TableHead>Times drawn</TableHead>
+              <TableHead>Draws predicted</TableHead>
+              <TableHead>Coverage</TableHead>
+              <TableHead>Strategy hits</TableHead>
+              <TableHead>Most frequent successful strategies</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow v-for="row in numberSummary" :key="row.number">
+              <TableHead scope="row"><span>{{ row.number }}</span></TableHead>
+              <TableCell>{{ row.drawn }}</TableCell>
+              <TableCell>{{ row.predictedOccurrences }}</TableCell>
+              <TableCell>
                 <div class="coverage-meter">
                   <i :style="{ width: percentage(row.coverage) }" />
                   <strong>{{ percentage(row.coverage) }}</strong>
                 </div>
-              </td>
-              <td>{{ row.strategyHits }}</td>
-              <td>
+              </TableCell>
+              <TableCell>{{ row.strategyHits }}</TableCell>
+              <TableCell>
                 {{
                   row.leaders.length > 0
                     ? row.leaders.map((leader) => `${leader.name} (${leader.count})`).join(" · ")
                     : "None"
                 }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </div>
     </section>
   </section>

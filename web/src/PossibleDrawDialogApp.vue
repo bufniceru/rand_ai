@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Button as UiButton } from "@/components/ui/button";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
 import { computed, ref, watch } from "vue";
 import { strategyColor } from "./lib/strategyColors";
 import {
@@ -497,12 +499,12 @@ watch(
       <header class="possible-draw-toolbar">
         <label class="possible-plan-select">
           <span>Plan</span>
-          <select :value="activePlanId" @change="switchPlan(($event.target as HTMLSelectElement).value)">
+          <UiSelect :model-value="activePlanId" @change="switchPlan(($event.target as HTMLSelectElement).value)">
             <option v-for="plan in plans" :key="plan.id" :value="plan.id">{{ plan.name }}</option>
-          </select>
+          </UiSelect>
         </label>
-        <button type="button" @click="createPlan">New Draw</button>
-        <button type="button" @click="deletePlan">Delete Draw</button>
+        <UiButton variant="domain" type="button" @click="createPlan">New Draw</UiButton>
+        <UiButton variant="domain" type="button" @click="deletePlan">Delete Draw</UiButton>
         <div class="status-pill agreement">
           <strong>Model Agreement {{ agreementScore }}%</strong>
           <span>{{ agreementLabel }}</span>
@@ -518,13 +520,13 @@ watch(
           <input v-model="showLastSeen" type="checkbox">
           <span>Last seen</span>
         </label>
-        <button type="button" class="square-button" @click="stepLastSeen(-1)">&lt;</button>
+        <UiButton variant="domain" type="button" class="square-button" @click="stepLastSeen(-1)">&lt;</UiButton>
         <div class="last-seen-pill">
           <strong>{{ highlightedLastSeen?.number ?? "—" }}</strong>
           <span>Gap {{ highlightedLastSeen?.gap ?? "—" }}</span>
         </div>
-        <button type="button" class="square-button" @click="stepLastSeen(1)">&gt;</button>
-        <button type="button" @click="resetPlan">Reset</button>
+        <UiButton variant="domain" type="button" class="square-button" @click="stepLastSeen(1)">&gt;</UiButton>
+        <UiButton variant="domain" type="button" @click="resetPlan">Reset</UiButton>
       </header>
 
       <section class="guided-draw-workflow" aria-labelledby="guided-draw-title">
@@ -554,7 +556,7 @@ watch(
               active: !workflowComplete && step === currentWorkflowStep,
             }"
           >
-            <button
+            <UiButton variant="domain"
               v-if="selectedNumbers[step - 1] !== undefined"
               type="button"
               :title="`Remove pick ${step} and recalculate`"
@@ -563,7 +565,7 @@ watch(
               <span>Pick {{ step }}</span>
               <strong>{{ selectedNumbers[step - 1] }}</strong>
               <small>Remove</small>
-            </button>
+            </UiButton>
             <div v-else>
               <span>Pick {{ step }}</span>
               <strong>—</strong>
@@ -578,16 +580,16 @@ watch(
               <strong>Recalculated next choices</strong>
               <span>Ranked using all {{ orderedStrategies.length }} strategies and relationships to your locked picks.</span>
             </div>
-            <button
+            <UiButton variant="domain"
               type="button"
               :disabled="selectedNumbers.length === 0"
               @click="undoLastWorkflowNumber"
             >
               Undo last pick
-            </button>
+            </UiButton>
           </div>
           <div class="guided-candidate-grid">
-            <button
+            <UiButton variant="domain"
               v-for="(candidate, index) in topWorkflowCandidates"
               :key="candidate.number"
               type="button"
@@ -604,7 +606,7 @@ watch(
               <small v-if="selectedNumbers.length">
                 Relationship lift ×{{ candidate.relationshipLift.toFixed(2) }}
               </small>
-            </button>
+            </UiButton>
           </div>
         </div>
 
@@ -613,7 +615,7 @@ watch(
             <span>Final predicted draw, in selection order</span>
             <strong>{{ selectedNumbers.join(" · ") }}</strong>
           </div>
-          <button type="button" @click="undoLastWorkflowNumber">Reopen last pick</button>
+          <UiButton variant="domain" type="button" @click="undoLastWorkflowNumber">Reopen last pick</UiButton>
         </div>
 
         <details class="guided-strategy-leaders">
@@ -634,14 +636,14 @@ watch(
       <div class="possible-draw-layout">
         <section class="possible-number-board">
           <div class="draw-grid" role="grid" aria-label="Possible draw numbers">
-            <button
+            <UiButton variant="domain"
               v-for="number in 49"
               :key="number"
               type="button"
               class="draw-cell"
               :class="{
                 available: !droppedSet.has(number),
-                fixed: selectedSet.has(number),
+                'number-fixed': selectedSet.has(number),
                 excluded: droppedSet.has(number),
                 candidate: uncertainSet.has(number),
                 focused: focusedNumber === number,
@@ -664,14 +666,14 @@ watch(
                 class="possible-state-badge"
                 aria-hidden="true"
               >{{ numberState(number) === "candidate" ? "C" : numberState(number) === "fixed" ? "🔒" : "×" }}</small>
-            </button>
+            </UiButton>
           </div>
           <p class="possible-help">
             Click / Enter: Neutral → Candidate → Fixed · C: Candidate · F: Fixed (maximum six) · X or Alt+click: Excluded · Delete: clear
           </p>
           <div class="possible-draw-state-legend" aria-label="Possible Draw number states">
             <span class="candidate"><b>C</b> Candidate</span>
-            <span class="fixed"><b aria-hidden="true">&#128274;</b> Fixed</span>
+            <span class="number-fixed"><b aria-hidden="true">&#128274;</b> Fixed</span>
             <span class="excluded"><b>&times;</b> Excluded</span>
           </div>
           <p v-if="errorMessage" class="possible-draw-action-message" role="status">
@@ -713,17 +715,17 @@ watch(
             <div class="relationship-visual">
               <span class="seed-ball">{{ relationSeeds[0] ?? "—" }}</span>
               <i><span :style="{ width: `${Math.min((strongestRelated?.lift ?? 0) * 50, 100)}%` }"></span></i>
-              <button
+              <UiButton variant="domain"
                 type="button"
                 class="related-ball"
                 :disabled="!strongestRelated"
                 @click="strongestRelated && addRelated(strongestRelated.number)"
               >
                 {{ strongestRelated?.number ?? "—" }}
-              </button>
+              </UiButton>
             </div>
             <div class="related-list">
-              <button
+              <UiButton variant="domain"
                 v-for="suggestion in relatedSuggestions"
                 :key="suggestion.number"
                 type="button"
@@ -733,7 +735,7 @@ watch(
                 <span>vs {{ relationSeeds.length }} selected</span>
                 <i><span :style="{ width: `${Math.min(suggestion.lift * 50, 100)}%` }"></span></i>
                 <small>x{{ suggestion.lift.toFixed(2) }}</small>
-              </button>
+              </UiButton>
             </div>
           </article>
         </section>

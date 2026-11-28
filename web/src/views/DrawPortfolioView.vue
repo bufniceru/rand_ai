@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
 import {
   computed,
   nextTick,
@@ -449,22 +453,22 @@ onBeforeUnmount(() => {
       <div class="draw-portfolio-controls">
         <div class="portfolio-mode-control">
           <div class="portfolio-mode-switch" role="group" aria-label="Draw Portfolio generation mode">
-            <button
+            <UiButton variant="domain"
               type="button"
               :class="{ active: portfolioMode === 'classic' }"
               :aria-pressed="portfolioMode === 'classic'"
               @click="setMode('classic')"
-            >Classic</button>
-            <button
+            >Classic</UiButton>
+            <UiButton variant="domain"
               type="button"
               :class="{ active: portfolioMode === 'guided' }"
               :aria-pressed="portfolioMode === 'guided'"
               @click="setMode('guided')"
-            >Guided</button>
+            >Guided</UiButton>
           </div>
         </div>
         <label>
-          <input
+          <UiInput
             v-model.number="requestedDrawCount"
             type="number"
             min="1"
@@ -472,12 +476,11 @@ onBeforeUnmount(() => {
             aria-label="Number of draws"
             title="Number of draws"
             :disabled="generating"
-            @change="normalizeDrawCount"
-          >
+            @change="normalizeDrawCount" />
         </label>
-        <button type="button" :disabled="generating" @click="generate">
+        <UiButton variant="domain" type="button" :disabled="generating" @click="generate">
           {{ generating ? "Generating…" : "Generate portfolio" }}
-        </button>
+        </UiButton>
       </div>
 
       <p v-if="resultStale" class="draw-portfolio-message stale" role="status">
@@ -568,14 +571,14 @@ onBeforeUnmount(() => {
               <p>Sorted numbers · model-relative score · overlap with another draw</p>
             </div>
             <div class="draw-portfolio-result-actions">
-              <button type="button" :disabled="resultStale" @click="copyAll">Copy All</button>
-              <button
+              <UiButton variant="domain" type="button" :disabled="resultStale" @click="copyAll">Copy All</UiButton>
+              <UiButton variant="domain"
                 type="button"
                 :disabled="pdfSaving || generating || resultStale"
                 @click="savePdf"
               >
                 {{ pdfSaving ? "Generating PDF…" : "Save PDF" }}
-              </button>
+              </UiButton>
               <span v-if="copyMessage" role="status">{{ copyMessage }}</span>
               <span v-if="pdfMessage" role="status">{{ pdfMessage }}</span>
             </div>
@@ -649,27 +652,26 @@ onBeforeUnmount(() => {
       <div class="portfolio-backtest-controls">
         <label>
           <span>Number of draws per historical target</span>
-          <input
+          <UiInput
             v-model.number="simulationPortfolioSize"
             type="number"
             min="1"
             max="100"
             :disabled="simulationRunning"
-            @change="normalizeSimulationPortfolioSize"
-          >
+            @change="normalizeSimulationPortfolioSize" />
           <small>1–100 · default 10</small>
         </label>
-        <button
+        <UiButton variant="domain"
           v-if="!simulationRunning"
           type="button"
           class="primary"
           @click="runHistoricalSimulation"
         >
           Run full-history simulation
-        </button>
-        <button v-else type="button" class="cancel" @click="cancelSimulation">
+        </UiButton>
+        <UiButton variant="domain" v-else type="button" class="cancel" @click="cancelSimulation">
           Cancel
-        </button>
+        </UiButton>
         <div class="portfolio-backtest-status" aria-live="polite">
           <strong>{{ simulationProgress.message }}</strong>
           <span>
@@ -729,9 +731,9 @@ onBeforeUnmount(() => {
                 the figures below summarize those maxima across the full history.
               </p>
             </div>
-            <button type="button" @click="showMaximumHitTargets">
+            <UiButton variant="domain" type="button" @click="showMaximumHitTargets">
               Show maximum-hit targets
-            </button>
+            </UiButton>
           </header>
           <div>
             <article class="primary">
@@ -765,31 +767,31 @@ onBeforeUnmount(() => {
             </div>
           </header>
           <div class="portfolio-hit-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Hits</th>
-                  <th>Exact targets</th>
-                  <th>Exact percentage</th>
-                  <th>At least</th>
-                  <th>At-least percentage</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="bucket in simulationResult.buckets" :key="bucket.hits">
-                  <th scope="row">{{ bucket.hits }}/6</th>
-                  <td>{{ bucket.exactCount.toLocaleString() }}</td>
-                  <td>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Hits</TableHead>
+                  <TableHead>Exact targets</TableHead>
+                  <TableHead>Exact percentage</TableHead>
+                  <TableHead>At least</TableHead>
+                  <TableHead>At-least percentage</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow v-for="bucket in simulationResult.buckets" :key="bucket.hits">
+                  <TableHead scope="row">{{ bucket.hits }}/6</TableHead>
+                  <TableCell>{{ bucket.exactCount.toLocaleString() }}</TableCell>
+                  <TableCell>
                     <div class="portfolio-hit-meter">
                       <i :style="{ width: percent(bucket.exactRate) }" />
                       <strong>{{ percent(bucket.exactRate) }}</strong>
                     </div>
-                  </td>
-                  <td>{{ bucket.atLeastCount.toLocaleString() }}</td>
-                  <td>{{ percent(bucket.atLeastRate) }}</td>
-                </tr>
-              </tbody>
-            </table>
+                  </TableCell>
+                  <TableCell>{{ bucket.atLeastCount.toLocaleString() }}</TableCell>
+                  <TableCell>{{ percent(bucket.atLeastRate) }}</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </div>
         </section>
 
@@ -801,36 +803,36 @@ onBeforeUnmount(() => {
             </div>
             <label>
               <span>Best hits</span>
-              <select v-model="hitFilter">
+              <UiSelect v-model="hitFilter">
                 <option value="all">All results</option>
                 <option v-for="hits in 7" :key="hits - 1" :value="String(hits - 1)">
                   {{ hits - 1 }}/6
                 </option>
-              </select>
+              </UiSelect>
             </label>
           </header>
           <div class="portfolio-audit-table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Target</th>
-                  <th>Date</th>
-                  <th>Actual numbers</th>
-                  <th>Best ticket</th>
-                  <th>Hits</th>
-                  <th>Tied tickets</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="row in visibleAudit" :key="row.targetDrawNumber">
-                  <th scope="row">{{ row.targetDrawNumber }}</th>
-                  <td>{{ row.date || "—" }}</td>
-                  <td>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Target</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Actual numbers</TableHead>
+                  <TableHead>Best ticket</TableHead>
+                  <TableHead>Hits</TableHead>
+                  <TableHead>Tied tickets</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                <TableRow v-for="row in visibleAudit" :key="row.targetDrawNumber">
+                  <TableHead scope="row">{{ row.targetDrawNumber }}</TableHead>
+                  <TableCell>{{ row.date || "—" }}</TableCell>
+                  <TableCell>
                     <span class="portfolio-audit-numbers actual">
                       <b v-for="number in row.actualNumbers" :key="number">{{ number }}</b>
                     </span>
-                  </td>
-                  <td>
+                  </TableCell>
+                  <TableCell>
                     <span class="portfolio-audit-numbers">
                       <b
                         v-for="number in row.bestTicket"
@@ -838,12 +840,12 @@ onBeforeUnmount(() => {
                         :class="{ matched: row.actualNumbers.includes(number) }"
                       >{{ number }}</b>
                     </span>
-                  </td>
-                  <td><strong>{{ row.bestHits }}/6</strong></td>
-                  <td>{{ row.tiedBestCount }}</td>
-                </tr>
-              </tbody>
-            </table>
+                  </TableCell>
+                  <TableCell><strong>{{ row.bestHits }}/6</strong></TableCell>
+                  <TableCell>{{ row.tiedBestCount }}</TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
           </div>
           <footer>
             <span>
@@ -851,16 +853,16 @@ onBeforeUnmount(() => {
               {{ auditPage }}/{{ auditPageCount }}
             </span>
             <div>
-              <button type="button" :disabled="auditPage <= 1" @click="stepAuditPage(-1)">
+              <UiButton variant="domain" type="button" :disabled="auditPage <= 1" @click="stepAuditPage(-1)">
                 Previous
-              </button>
-              <button
+              </UiButton>
+              <UiButton variant="domain"
                 type="button"
                 :disabled="auditPage >= auditPageCount"
                 @click="stepAuditPage(1)"
               >
                 Next
-              </button>
+              </UiButton>
             </div>
           </footer>
         </section>

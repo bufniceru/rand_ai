@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import CommandPalette from "./components/CommandPalette.vue";
 import CommandResultOverlay from "./components/CommandResultOverlay.vue";
@@ -8,12 +12,21 @@ import TrustDialog from "./components/TrustDialog.vue";
 import DrawEditorDialogApp from "./DrawEditorDialogApp.vue";
 import { buildFigures } from "./lib/figureBuilders";
 import {
-  beginColorTemplatePreview,
-  cancelColorTemplatePreview,
-  commitColorTemplatePreview,
-  previewColorTemplate,
-  themeRevision,
-} from "./lib/colorTemplates";
+  beginAppearancePreview as beginColorTemplatePreview,
+  cancelAppearancePreview as cancelColorTemplatePreview,
+  commitAppearancePreview as commitColorTemplatePreview,
+  previewAppearance as previewColorTemplate,
+  appearanceMode, setAppearanceMode,
+} from "./lib/appearance";
+import { themeRevision } from "./lib/colorTemplates";
+import AppSidebar from "./components/AppSidebar.vue";
+import { SidebarProvider, SidebarTrigger } from "./components/ui/sidebar";
+import { Button } from "./components/ui/button";
+import { NativeSelect } from "./components/ui/native-select";
+import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./components/ui/collapsible";
+import { Progress } from "./components/ui/progress";
+import { Alert, AlertTitle, AlertDescription } from "./components/ui/alert";
+import { ChevronDown, Settings, Search, SlidersHorizontal } from "@lucide/vue";
 import { configurePossibleDrawContext } from "./lib/possibleDrawPlans";
 import {
   applicationCommands,
@@ -135,6 +148,18 @@ const workspaceTabs: {
   },
   { id: "draw-history", label: "Draw History" },
 ];
+
+const sidebarOpen = ref(window.localStorage.getItem("rand-ai-sidebar-open") !== "false");
+const filtersOpen = ref(false);
+const savingTheme = ref(false);
+watch(sidebarOpen, value => window.localStorage.setItem("rand-ai-sidebar-open", String(value)));
+async function changeTheme(value: unknown): Promise<void> {
+  if (savingTheme.value) return;
+  savingTheme.value = true;
+  try { await setAppearanceMode(value as "light" | "dark" | "custom"); }
+  catch (error) { errorMessage.value = error instanceof Error ? error.message : String(error); }
+  finally { savingTheme.value = false; }
+}
 
 const activeView = ref<ViewId>("overview");
 const activeWorkspaceTab = ref<WorkspaceTabId>("statistics");
@@ -752,6 +777,7 @@ function handleWorkspaceShortcut(event: KeyboardEvent): void {
   if (commandPaletteOpen.value) return;
   const paletteShortcut =
     event.key === "F1" ||
+    ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") ||
     ((event.ctrlKey || event.metaKey) &&
       event.shiftKey &&
       !event.altKey &&
@@ -871,94 +897,53 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="app-shell">
+  <SidebarProvider v-model:open="sidebarOpen" class="app-shell">
+    <AppSidebar :has-dataset="Boolean(analysis)" :tabs="enabledWorkspaceTabs" :views="enabledViews"
+      :active-workspace="activeWorkspaceTab" :active-view="activeView" :loading="loading"
+      :stale="analysisStale" :dataset-name="analysis?.dataset.name"
+      @workspace="selectWorkspaceTab" @view="activeView = $event; selectWorkspaceTab('statistics')"
+      @open-dataset="chooseDataset" />
+    <div class="app-main">
     <header class="app-toolbar">
-      <div class="brand-lockup">
-        <div>
-          <strong>Rand AI</strong>
-        </div>
+      <SidebarTrigger aria-label="Toggle navigation sidebar" />
+      <div class="workspace-heading">
+        <span class="eyebrow">{{ analysis ? 'Workspace' : 'Welcome' }}</span>
+        <strong>{{ analysis ? activeWorkspaceLabel : 'Rand AI' }}</strong>
       </div>
-      <div
-        v-show="activeWorkspaceTab === 'predictions'"
-        id="prediction-toolbar-navigation"
-        class="prediction-toolbar-navigation-slot"
-      ></div>
-      <nav
-        v-if="analysis"
-        class="toolbar-workspace-tabs"
-        role="tablist"
-        aria-label="Main workspaces"
-      >
-        <button
-          v-for="tab in enabledWorkspaceTabs"
-          :key="tab.id"
-          :class="{
-            active: activeWorkspaceTab === tab.id,
-            stale: tab.id === 'statistics' && analysisStale,
-          }"
-          :disabled="loading"
-          type="button"
-          role="tab"
-          :aria-selected="activeWorkspaceTab === tab.id"
-          :tabindex="activeWorkspaceTab === tab.id ? 0 : -1"
-          @click="selectWorkspaceTab(tab.id)"
-        >
-          <span>{{ tab.label }}</span>
-        </button>
-      </nav>
-      <button
-        class="toolbar-settings-button"
-        type="button"
-        :disabled="loading"
-        aria-label="Open application settings"
-        @click="openSettings"
-      >
-        Settings
-      </button>
+      <div v-show="activeWorkspaceTab === 'predictions'" id="prediction-toolbar-navigation" class="prediction-toolbar-navigation-slot"></div>
+      <div class="header-actions">
+        <Button variant="outline" size="sm" aria-label="Open command palette" @click="openCommandPalette"><Search class="size-4" /><span>Commands</span><kbd>Ctrl K</kbd></Button>
+        <NativeSelect :model-value="appearanceMode" aria-label="Appearance theme" :disabled="appearanceOpen || savingAppearance || savingTheme" @update:model-value="changeTheme">
+          <option value="light">Light</option><option value="dark">Dark</option><option value="custom">Custom</option>
+        </NativeSelect>
+        <Button variant="ghost" size="icon-sm" :disabled="loading" aria-label="Open application settings" @click="openSettings"><Settings class="size-4" /></Button>
+      </div>
     </header>
-
-    <nav
-      v-if="analysis"
-      v-show="activeWorkspaceTab === 'statistics'"
-      class="workspace-tabs"
-      aria-label="Statistics views"
-    >
-      <button
-        v-for="view in enabledViews"
-        :key="view.id"
-        :class="{ active: activeView === view.id }"
-        type="button"
-        @click="activeView = view.id"
-      >
-        {{ view.shortLabel }}
-      </button>
-    </nav>
 
     <div
       v-if="analysis"
       v-show="activeWorkspaceTab === 'statistics'"
       class="dashboard-layout"
     >
-      <aside class="control-panel">
-        <div>
-          <p class="eyebrow">Analysis controls</p>
-          <h2>Filters</h2>
-        </div>
+      <Collapsible v-model:open="filtersOpen" class="control-panel">
+        <CollapsibleTrigger as-child>
+          <Button variant="ghost" class="filter-toggle"><SlidersHorizontal class="size-4" /><span>Analysis controls</span><ChevronDown class="size-4" :class="{ 'rotate-180': filtersOpen }" /></Button>
+        </CollapsibleTrigger>
+        <CollapsibleContent class="analysis-filter-fields">
         <label v-if="isReportEnabled('numbers')" class="field-group">
           <span>Trend bins</span>
-          <input
+          <UiInput
             v-model.number="options.trendBins"
             :max="Math.min(500, analysis.dataset.drawCount)"
             min="1"
-            type="number"
-          >
+            type="number" />
         </label>
         <label v-if="isReportEnabled('relationships')" class="field-group">
           <span>Correlation method</span>
-          <select v-model="options.correlationMethod">
+          <UiSelect v-model="options.correlationMethod">
             <option value="pearson">Pearson</option>
             <option value="spearman">Spearman</option>
-          </select>
+          </UiSelect>
         </label>
         <fieldset v-if="isReportEnabled('numbers')" class="number-filter">
           <legend>Trend numbers</legend>
@@ -969,16 +954,17 @@ onBeforeUnmount(() => {
             </label>
           </div>
         </fieldset>
-        <button class="button primary apply-button" :disabled="loading" type="button" @click="applyOptions()">
+        <UiButton variant="domain" class="button primary apply-button" :disabled="loading" type="button" @click="applyOptions()">
           Apply controls
-        </button>
+        </UiButton>
         <dl class="dataset-facts">
           <div><dt>Dataset</dt><dd :title="analysis.dataset.path">{{ analysis.dataset.name }}</dd></div>
           <div><dt>Draws</dt><dd>{{ analysis.dataset.drawCount.toLocaleString() }}</dd></div>
           <div><dt>Observations</dt><dd>{{ analysis.dataset.numberObservations.toLocaleString() }}</dd></div>
           <div><dt>Sample</dt><dd>{{ analysis.dataset.sampleSize.toLocaleString() }}</dd></div>
         </dl>
-      </aside>
+        </CollapsibleContent>
+      </Collapsible>
 
       <main class="workspace">
         <OverviewView
@@ -1062,7 +1048,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('last-seen')"
       v-show="activeWorkspaceTab === 'last-seen'"
       class="workspace-tab-panel last-seen-dialog-shell embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Last seen"
     >
       <LastSeenHighlightView
@@ -1076,7 +1062,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('circle')"
       v-show="activeWorkspaceTab === 'circle'"
       class="workspace-tab-panel embedded-workspace-panel"
-      role="tabpanel" aria-label="Circle">
+      role="region" aria-label="Circle">
       <CircleNumberSelectorView :history="analysis.history" :target-draw-number="latestTargetDrawNumber" />
     </main>
 
@@ -1084,7 +1070,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('last-seen-gap')"
       v-show="activeWorkspaceTab === 'last-seen-gap'"
       class="workspace-tab-panel last-seen-dialog-shell embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Last seen gaps"
     >
       <LastSeenGapHighlightView
@@ -1098,7 +1084,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('last-seen-space')"
       v-show="activeWorkspaceTab === 'last-seen-space'"
       class="workspace-tab-panel last-seen-dialog-shell embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Last seen spaces"
     >
       <LastSeenSpaceHighlightView
@@ -1112,7 +1098,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('predictions')"
       v-show="activeWorkspaceTab === 'predictions'"
       class="workspace-tab-panel combined-prediction-dialog-shell embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Predictions"
     >
       <CombinedPredictionGridView
@@ -1130,7 +1116,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('draw-portfolio')"
       v-show="activeWorkspaceTab === 'draw-portfolio'"
       class="workspace-tab-panel embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Draw Portfolio"
     >
       <DrawPortfolioView
@@ -1147,7 +1133,7 @@ onBeforeUnmount(() => {
       v-if="combinedPredictionData && visitedWorkspaceTabs.has('possible-draw')"
       v-show="activeWorkspaceTab === 'possible-draw'"
       class="workspace-tab-panel embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Possible Draw"
     >
       <PossibleDrawDialogApp
@@ -1160,7 +1146,7 @@ onBeforeUnmount(() => {
       v-if="analysis && visitedWorkspaceTabs.has('draw-history')"
       v-show="activeWorkspaceTab === 'draw-history'"
       class="workspace-tab-panel embedded-workspace-panel"
-      role="tabpanel"
+      role="region"
       aria-label="Draw History"
     >
       <DrawEditorDialogApp
@@ -1175,20 +1161,21 @@ onBeforeUnmount(() => {
     </section>
 
     <main v-if="!analysis" class="welcome-screen">
-      <section class="welcome-card">
-        <p class="eyebrow">Vue 3 + Electron</p>
-        <h1>Explore draw history without a browser dashboard.</h1>
+      <UiCard as="section" class="welcome-card">
+        <p class="eyebrow">Rand AI · Draw intelligence</p>
+        <h1>Your draw history,
+          a clearer perspective.</h1>
         <p>
           Open a Draws YAML file to generate its managed pickle and start the
           analysis automatically. You can also open an existing trusted pickle.
         </p>
-        <button class="button primary large" type="button" @click="chooseDataset">
+        <UiButton variant="domain" class="button primary large" type="button" @click="chooseDataset">
           Open YAML or trusted pickle
-        </button>
+        </UiButton>
         <small>YAML imports start immediately. Existing pickle files require a trust confirmation.</small>
-      </section>
+      </UiCard>
       <div class="welcome-sidebar">
-        <section class="welcome-recents" aria-label="Recent dataset files">
+        <UiCard as="section" class="welcome-recents" aria-label="Recent dataset files">
           <header>
             <div>
               <p class="eyebrow">Open again</p>
@@ -1198,7 +1185,7 @@ onBeforeUnmount(() => {
           </header>
           <ul v-if="recentDatasets.length > 0">
             <li v-for="dataset in recentDatasets" :key="dataset.path">
-              <button
+              <UiButton variant="domain"
                 type="button"
                 :disabled="loading"
                 :title="dataset.path"
@@ -1209,13 +1196,13 @@ onBeforeUnmount(() => {
                   <small>{{ dataset.path }}</small>
                 </span>
                 <b>{{ recentDatasetKind(dataset) }}</b>
-              </button>
+              </UiButton>
             </li>
           </ul>
           <p v-else>
             YAML and trusted pickle files you open will appear here.
           </p>
-        </section>
+        </UiCard>
         <section class="welcome-features">
           <article><strong>21</strong><span>Interactive statistics charts</span></article>
           <article><strong>49</strong><span>Number-level frequency positions</span></article>
@@ -1224,11 +1211,11 @@ onBeforeUnmount(() => {
       </div>
     </main>
 
-    <div v-if="errorMessage" class="error-banner">
-      <strong>Something went wrong</strong>
-      <span>{{ errorMessage }}</span>
-      <button type="button" @click="errorMessage = ''">Dismiss</button>
-    </div>
+    <Alert v-if="errorMessage" variant="destructive" class="error-banner">
+      <AlertTitle>Something went wrong</AlertTitle>
+      <AlertDescription>{{ errorMessage }}</AlertDescription>
+      <UiButton variant="domain" type="button" @click="errorMessage = ''">Dismiss</UiButton>
+    </Alert>
 
     <div v-if="loading" class="loading-backdrop">
       <div class="loading-card">
@@ -1239,16 +1226,7 @@ onBeforeUnmount(() => {
             <span>{{ loadingProgress }}%</span>
           </div>
         </div>
-        <div
-          class="analysis-progress-track"
-          role="progressbar"
-          aria-label="Dataset analysis progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          :aria-valuenow="loadingProgress"
-        >
-          <span :style="{ width: `${loadingProgress}%` }" />
-        </div>
+        <Progress :model-value="loadingProgress" aria-label="Dataset analysis progress" />
         <p>{{ loadingExplanation }}</p>
       </div>
     </div>
@@ -1303,7 +1281,8 @@ onBeforeUnmount(() => {
       <span>Dataset: {{ loadingDataset?.name ?? analysis?.dataset.name ?? activeDataset?.name ?? "none" }}</span>
       <span>Draws: {{ analysis?.dataset.drawCount.toLocaleString() ?? "—" }}</span>
       <span>View: {{ analysis ? activeWorkspaceLabel : "Welcome" }}</span>
-      <span>Python engine · Vue renderer · Electron shell</span>
+      <span>Rand AI</span>
     </footer>
-  </div>
+    </div>
+  </SidebarProvider>
 </template>

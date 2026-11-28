@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { computed } from "vue";
 import { buildAutocorrelationModel } from "../lib/autocorrelation";
 import { themeColor, themeRevision } from "../lib/colorTemplates";
@@ -185,29 +186,29 @@ function strongestSignal(summary: AutocorrelationLagSummary): string {
           </g>
         </svg>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr>
-                <th>Lag</th>
-                <th>Overlap</th>
-                <th>Number r</th>
-                <th>Sum r</th>
-                <th>Strongest signal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Lag</TableHead>
+                <TableHead>Overlap</TableHead>
+                <TableHead>Number r</TableHead>
+                <TableHead>Sum r</TableHead>
+                <TableHead>Strongest signal</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow
                 v-for="summary in model.lagSummaries.slice(0, 12)"
                 :key="`lag-${summary.lag}`"
               >
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageOverlap, 2) }}</td>
-                <td>{{ signed(summary.numberPresenceCorrelation) }}</td>
-                <td>{{ signed(summary.sumCorrelation) }}</td>
-                <td>{{ strongestSignal(summary) }}</td>
-              </tr>
-            </tbody>
-          </table>
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageOverlap, 2) }}</TableCell>
+                <TableCell>{{ signed(summary.numberPresenceCorrelation) }}</TableCell>
+                <TableCell>{{ signed(summary.sumCorrelation) }}</TableCell>
+                <TableCell>{{ strongestSignal(summary) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
 
@@ -270,39 +271,39 @@ function strongestSignal(summary: AutocorrelationLagSummary): string {
       <article class="autocorrelation-panel">
         <h3>All lag metrics</h3>
         <div class="autocorrelation-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Lag</th>
-                <th>Pairs</th>
-                <th>Overlap Δ</th>
-                <th>Doublet Δ</th>
-                <th>Triplet Δ</th>
-                <th>Presence r</th>
-                <th>Sum r</th>
-                <th>Odd r</th>
-                <th>Low r</th>
-                <th>Score</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Lag</TableHead>
+                <TableHead>Pairs</TableHead>
+                <TableHead>Overlap Δ</TableHead>
+                <TableHead>Doublet Δ</TableHead>
+                <TableHead>Triplet Δ</TableHead>
+                <TableHead>Presence r</TableHead>
+                <TableHead>Sum r</TableHead>
+                <TableHead>Odd r</TableHead>
+                <TableHead>Low r</TableHead>
+                <TableHead>Score</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow
                 v-for="summary in model.lagSummaries"
                 :key="`all-lag-${summary.lag}`"
               >
-                <td>{{ summary.lag }}</td>
-                <td>{{ summary.pairCount }}</td>
-                <td>{{ signed(summary.overlapDelta, 2) }}</td>
-                <td>{{ signed(summary.doubletDelta) }}</td>
-                <td>{{ signed(summary.tripletDelta) }}</td>
-                <td>{{ signed(summary.numberPresenceCorrelation) }}</td>
-                <td>{{ signed(summary.sumCorrelation) }}</td>
-                <td>{{ signed(summary.oddCountCorrelation) }}</td>
-                <td>{{ signed(summary.lowCountCorrelation) }}</td>
-                <td>{{ decimal(summary.score) }}</td>
-              </tr>
-            </tbody>
-          </table>
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ summary.pairCount }}</TableCell>
+                <TableCell>{{ signed(summary.overlapDelta, 2) }}</TableCell>
+                <TableCell>{{ signed(summary.doubletDelta) }}</TableCell>
+                <TableCell>{{ signed(summary.tripletDelta) }}</TableCell>
+                <TableCell>{{ signed(summary.numberPresenceCorrelation) }}</TableCell>
+                <TableCell>{{ signed(summary.sumCorrelation) }}</TableCell>
+                <TableCell>{{ signed(summary.oddCountCorrelation) }}</TableCell>
+                <TableCell>{{ signed(summary.lowCountCorrelation) }}</TableCell>
+                <TableCell>{{ decimal(summary.score) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
 
@@ -320,29 +321,29 @@ function strongestSignal(summary: AutocorrelationLagSummary): string {
           </div>
         </div>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Number</th>
-                <th>Lag</th>
-                <th>r</th>
-                <th>Appearances</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Rank</TableHead>
+                <TableHead>Number</TableHead>
+                <TableHead>Lag</TableHead>
+                <TableHead>r</TableHead>
+                <TableHead>Appearances</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow
                 v-for="summary in model.numberSummaries.slice(0, 12)"
                 :key="`number-${summary.number}`"
               >
-                <td>{{ summary.rank }}</td>
-                <td>{{ summary.number }}</td>
-                <td>{{ summary.strongestLag }}</td>
-                <td>{{ signed(summary.strongestCorrelation) }}</td>
-                <td>{{ summary.appearances }}</td>
-              </tr>
-            </tbody>
-          </table>
+                <TableCell>{{ summary.rank }}</TableCell>
+                <TableCell>{{ summary.number }}</TableCell>
+                <TableCell>{{ summary.strongestLag }}</TableCell>
+                <TableCell>{{ signed(summary.strongestCorrelation) }}</TableCell>
+                <TableCell>{{ summary.appearances }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
     </div>
@@ -351,109 +352,109 @@ function strongestSignal(summary: AutocorrelationLagSummary): string {
       <article class="autocorrelation-panel">
         <h3>Highest overlap lags</h3>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr><th>Lag</th><th>Overlap</th><th>Delta</th><th>Rate</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="summary in topPositiveOverlap" :key="`oh-${summary.lag}`">
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageOverlap, 2) }}</td>
-                <td>{{ signed(summary.overlapDelta, 2) }}</td>
-                <td>{{ decimal(summary.overlapRate * 100, 1) }}%</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>Lag</TableHead><TableHead>Overlap</TableHead><TableHead>Delta</TableHead><TableHead>Rate</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="summary in topPositiveOverlap" :key="`oh-${summary.lag}`">
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageOverlap, 2) }}</TableCell>
+                <TableCell>{{ signed(summary.overlapDelta, 2) }}</TableCell>
+                <TableCell>{{ decimal(summary.overlapRate * 100, 1) }}%</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
       <article class="autocorrelation-panel">
         <h3>Lowest overlap lags</h3>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr><th>Lag</th><th>Overlap</th><th>Delta</th><th>Rate</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="summary in topNegativeOverlap" :key="`ol-${summary.lag}`">
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageOverlap, 2) }}</td>
-                <td>{{ signed(summary.overlapDelta, 2) }}</td>
-                <td>{{ decimal(summary.overlapRate * 100, 1) }}%</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>Lag</TableHead><TableHead>Overlap</TableHead><TableHead>Delta</TableHead><TableHead>Rate</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="summary in topNegativeOverlap" :key="`ol-${summary.lag}`">
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageOverlap, 2) }}</TableCell>
+                <TableCell>{{ signed(summary.overlapDelta, 2) }}</TableCell>
+                <TableCell>{{ decimal(summary.overlapRate * 100, 1) }}%</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
       <article class="autocorrelation-panel">
         <h3>Highest pair-repeat lags</h3>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr><th>Lag</th><th>Pairs</th><th>Delta</th><th>Expected</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="summary in topPositiveDoublets" :key="`dh-${summary.lag}`">
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageDoublets) }}</td>
-                <td>{{ signed(summary.doubletDelta) }}</td>
-                <td>{{ decimal(summary.expectedDoublets) }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>Lag</TableHead><TableHead>Pairs</TableHead><TableHead>Delta</TableHead><TableHead>Expected</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="summary in topPositiveDoublets" :key="`dh-${summary.lag}`">
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageDoublets) }}</TableCell>
+                <TableCell>{{ signed(summary.doubletDelta) }}</TableCell>
+                <TableCell>{{ decimal(summary.expectedDoublets) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
       <article class="autocorrelation-panel">
         <h3>Lowest pair-repeat lags</h3>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr><th>Lag</th><th>Pairs</th><th>Delta</th><th>Expected</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="summary in topNegativeDoublets" :key="`dl-${summary.lag}`">
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageDoublets) }}</td>
-                <td>{{ signed(summary.doubletDelta) }}</td>
-                <td>{{ decimal(summary.expectedDoublets) }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>Lag</TableHead><TableHead>Pairs</TableHead><TableHead>Delta</TableHead><TableHead>Expected</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="summary in topNegativeDoublets" :key="`dl-${summary.lag}`">
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageDoublets) }}</TableCell>
+                <TableCell>{{ signed(summary.doubletDelta) }}</TableCell>
+                <TableCell>{{ decimal(summary.expectedDoublets) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
       <article class="autocorrelation-panel">
         <h3>Highest triplet-repeat lags</h3>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr><th>Lag</th><th>Triplets</th><th>Delta</th><th>Expected</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="summary in topPositiveTriplets" :key="`th-${summary.lag}`">
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageTriplets) }}</td>
-                <td>{{ signed(summary.tripletDelta) }}</td>
-                <td>{{ decimal(summary.expectedTriplets) }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>Lag</TableHead><TableHead>Triplets</TableHead><TableHead>Delta</TableHead><TableHead>Expected</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="summary in topPositiveTriplets" :key="`th-${summary.lag}`">
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageTriplets) }}</TableCell>
+                <TableCell>{{ signed(summary.tripletDelta) }}</TableCell>
+                <TableCell>{{ decimal(summary.expectedTriplets) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
       <article class="autocorrelation-panel">
         <h3>Lowest triplet-repeat lags</h3>
         <div class="autocorrelation-table-wrap compact">
-          <table>
-            <thead>
-              <tr><th>Lag</th><th>Triplets</th><th>Delta</th><th>Expected</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="summary in topNegativeTriplets" :key="`tl-${summary.lag}`">
-                <td>{{ summary.lag }}</td>
-                <td>{{ decimal(summary.averageTriplets) }}</td>
-                <td>{{ signed(summary.tripletDelta) }}</td>
-                <td>{{ decimal(summary.expectedTriplets) }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow><TableHead>Lag</TableHead><TableHead>Triplets</TableHead><TableHead>Delta</TableHead><TableHead>Expected</TableHead></TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="summary in topNegativeTriplets" :key="`tl-${summary.lag}`">
+                <TableCell>{{ summary.lag }}</TableCell>
+                <TableCell>{{ decimal(summary.averageTriplets) }}</TableCell>
+                <TableCell>{{ signed(summary.tripletDelta) }}</TableCell>
+                <TableCell>{{ decimal(summary.expectedTriplets) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
     </div>

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import AppDialog from "./AppDialog.vue";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
+import { computed, ref, watch } from "vue";
 import {
   COLOR_TOKEN_GROUPS,
   cloneColorTemplate,
@@ -28,7 +31,6 @@ const emit = defineEmits<{
   apply: [template: ColorTemplate];
 }>();
 
-const dialog = ref<HTMLElement | null>(null);
 const draft = ref<ColorTemplate>(cloneColorTemplate(props.activeTemplate));
 const original = cloneColorTemplate(props.activeTemplate);
 const query = ref("");
@@ -218,20 +220,11 @@ function applyTemplate(): void {
   emit("apply", materializeColorTemplate({ ...draft.value, name }));
 }
 
-onMounted(() => dialog.value?.focus());
+
 </script>
 
 <template>
-  <div class="modal-backdrop appearance-backdrop" role="presentation" @click.self="!saving && !fileBusy && emit('cancel')">
-    <section
-      ref="dialog"
-      class="appearance-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="appearance-title"
-      tabindex="-1"
-      @keydown.esc="!saving && !fileBusy && emit('cancel')"
-    >
+  <AppDialog title="Appearance" content-class="appearance-dialog" :busy="saving || fileBusy" @close="emit('cancel')">
       <header class="appearance-heading">
         <div>
           <p class="eyebrow">Color template designer</p>
@@ -239,23 +232,23 @@ onMounted(() => dialog.value?.focus());
           <p>Customize named roles or open the advanced groups for component-level control.</p>
         </div>
         <div class="appearance-template-actions">
-          <button class="button secondary" type="button" :disabled="saving || fileBusy" @click="loadTemplate">Load template</button>
-          <button class="button secondary" type="button" :disabled="saving || fileBusy" @click="saveTemplate">Save template</button>
+          <UiButton variant="domain" class="button secondary" type="button" :disabled="saving || fileBusy" @click="loadTemplate">Load template</UiButton>
+          <UiButton variant="domain" class="button secondary" type="button" :disabled="saving || fileBusy" @click="saveTemplate">Save template</UiButton>
         </div>
       </header>
 
       <section class="appearance-metadata">
         <label>
           <span>Template name</span>
-          <input v-model="draft.name" maxlength="80" :disabled="saving || fileBusy">
+          <UiInput v-model="draft.name" maxlength="80" :disabled="saving || fileBusy" />
         </label>
         <label>
           <span>Description</span>
-          <input v-model="draft.description" maxlength="500" placeholder="Optional" :disabled="saving || fileBusy">
+          <UiInput v-model="draft.description" maxlength="500" placeholder="Optional" :disabled="saving || fileBusy" />
         </label>
         <label class="appearance-search">
           <span>Find an element or token</span>
-          <input v-model="query" type="search" placeholder="Toolbar, matched, chart grid…">
+          <UiInput v-model="query" type="search" placeholder="Toolbar, matched, chart grid…" />
         </label>
       </section>
 
@@ -268,7 +261,7 @@ onMounted(() => dialog.value?.focus());
             <h3>Representative elements</h3>
             <p>Text, controls, number states, and charts update immediately.</p>
             <div class="appearance-preview-buttons">
-              <button type="button">Primary</button><button type="button">Secondary</button>
+              <UiButton variant="domain" type="button">Primary</UiButton><UiButton variant="domain" type="button">Secondary</UiButton>
             </div>
             <div class="appearance-preview-numbers">
               <b>7</b><b class="predicted">18</b><b class="matched">32</b><b class="missed">44</b>
@@ -283,7 +276,7 @@ onMounted(() => dialog.value?.focus());
           </div>
           <div class="appearance-preview-summary">
             <span>{{ definitions.length.toLocaleString() }} editable colors</span>
-            <button type="button" @click="resetAll">Reset all</button>
+            <UiButton variant="domain" type="button" @click="resetAll">Reset all</UiButton>
           </div>
         </aside>
 
@@ -300,7 +293,7 @@ onMounted(() => dialog.value?.focus());
             </summary>
             <template v-if="openGroups.has(group.id)">
               <div class="appearance-group-actions">
-                <button type="button" @click="resetGroup(group.id)">Reset group</button>
+                <UiButton variant="domain" type="button" @click="resetGroup(group.id)">Reset group</UiButton>
               </div>
               <div class="appearance-token-list">
                 <article v-for="token in group.tokens" :key="token.id" class="appearance-token">
@@ -317,15 +310,14 @@ onMounted(() => dialog.value?.focus());
                     :aria-label="`${token.label} RGB color`"
                     @input="setRgb(token.id, ($event.target as HTMLInputElement).value)"
                   >
-                  <input
-                    :value="textValues[token.id] ?? colorFor(token.id)"
+                  <UiInput
+                    :model-value="textValues[token.id] ?? colorFor(token.id)"
                     class="appearance-hex-input"
                     maxlength="9"
                     spellcheck="false"
                     :aria-label="`${token.label} hexadecimal color`"
                     @input="editHex(token.id, ($event.target as HTMLInputElement).value)"
-                    @change="setColor(token.id, ($event.target as HTMLInputElement).value)"
-                  >
+                    @change="setColor(token.id, ($event.target as HTMLInputElement).value)" />
                   <label class="appearance-alpha">
                     <span>Alpha {{ alphaPercent(colorFor(token.id)) }}%</span>
                     <input
@@ -341,7 +333,7 @@ onMounted(() => dialog.value?.focus());
                     <span :style="swatchStyle(colorFor(token.id))" title="Draft" />
                     <span :style="swatchStyle(token.defaultValue)" title="Default" />
                   </div>
-                  <button type="button" :disabled="colorFor(token.id) === token.defaultValue" @click="resetToken(token)">Reset</button>
+                  <UiButton variant="domain" type="button" :disabled="colorFor(token.id) === token.defaultValue" @click="resetToken(token)">Reset</UiButton>
                 </div>
                 </article>
               </div>
@@ -356,11 +348,10 @@ onMounted(() => dialog.value?.focus());
 
       <footer class="dialog-actions appearance-dialog-actions">
         <span>Changes are previewed live. Cancel restores {{ original.name }}.</span>
-        <button class="button secondary" type="button" :disabled="saving || fileBusy" @click="emit('cancel')">Cancel</button>
-        <button class="button primary" type="button" :disabled="saving || fileBusy" @click="applyTemplate">
+        <UiButton variant="domain" class="button secondary" type="button" :disabled="saving || fileBusy" @click="emit('cancel')">Cancel</UiButton>
+        <UiButton variant="domain" class="button primary" type="button" :disabled="saving || fileBusy" @click="applyTemplate">
           {{ saving ? "Applying…" : "Apply template" }}
-        </button>
+        </UiButton>
       </footer>
-    </section>
-  </div>
+  </AppDialog>
 </template>

@@ -111,6 +111,12 @@ describe("template validation", () => {
     expect(validated.warnings).toEqual([]);
     expect(materializeColorTemplate(validated.template)).toEqual(exported);
   });
+
+  it("retains legacy advanced colors even when their stylesheet rules have moved", () => {
+    const result = validateColorTemplate(partialTemplate({ "advanced.css.oldRule": "#12345678" }));
+    expect(result.template.colors["advanced.css.oldRule"]).toBe("#12345678");
+    expect(materializeColorTemplate(result.template).colors["advanced.css.oldRule"]).toBe("#12345678");
+  });
 });
 
 describe("preview lifecycle", () => {

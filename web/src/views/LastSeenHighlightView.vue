@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button as UiButton } from "@/components/ui/button";
 import { computed, ref } from "vue";
 import { buildLastSeenModel } from "../lib/lastSeen";
 import { NUMBER_BALL_RADIUS, POSSIBLE_DRAW_SELECTION_HELP, usePossibleDrawNumberControls } from "../lib/possibleDrawNumberControls";
@@ -314,7 +315,7 @@ function showPoint(
         <span>Gap until reference: {{ selectedPoint.gapUntilReference }}</span>
         <span>Left space: {{ selectedPoint.leftSpace }}</span>
         <span>Right space: {{ selectedPoint.rightSpace }}</span>
-        <button type="button" @click="selectedPoint = null">Close</button>
+        <UiButton variant="domain" type="button" @click="selectedPoint = null">Close</UiButton>
       </section>
     </div>
   </section>

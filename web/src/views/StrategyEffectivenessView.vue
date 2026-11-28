@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
 import { computed, ref, watch } from "vue";
 import { strategyNames } from "../lib/strategyNames";
 import { strategyColor } from "../lib/strategyColors";
@@ -186,23 +190,23 @@ function signed(value: number): string {
       <div class="prediction-analysis-controls">
         <label>
           <span>Metric</span>
-          <select v-model="effectivenessMode">
+          <UiSelect v-model="effectivenessMode">
             <option value="cumulative">Cumulative average</option>
             <option value="rolling">Rolling average</option>
-          </select>
+          </UiSelect>
         </label>
         <label v-if="effectivenessMode === 'rolling'">
           <span>Rolling draws</span>
-          <input v-model.number="rollingWindow" min="2" max="250" type="number">
+          <UiInput v-model.number="rollingWindow" min="2" max="250" type="number" />
         </label>
         <label>
           <span>History</span>
-          <select v-model="historyScope">
+          <UiSelect v-model="historyScope">
             <option value="all">All evaluated draws</option>
             <option :value="100">Latest 100</option>
             <option :value="250">Latest 250</option>
             <option :value="500">Latest 500</option>
-          </select>
+          </UiSelect>
         </label>
       </div>
     </header>
@@ -239,35 +243,35 @@ function signed(value: number): string {
         </div>
       </header>
       <div class="prediction-summary-table-wrap">
-        <table class="hit-distribution-table">
-          <thead>
-            <tr>
-              <th>Strategy</th>
-              <th v-for="hitCount in exactHitLevels" :key="hitCount">
+        <Table class="hit-distribution-table">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Strategy</TableHead>
+              <TableHead v-for="hitCount in exactHitLevels" :key="hitCount">
                 Exactly {{ hitCount }}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="row in strategyRows" :key="row.id">
-              <th scope="row">
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow v-for="row in strategyRows" :key="row.id">
+              <TableHead scope="row">
                 <i
                   class="strategy-rank-color"
                   :style="{ '--strategy-line-color': row.color }"
                 />
                 {{ row.name }}
-              </th>
-              <td
+              </TableHead>
+              <TableCell
                 v-for="bucket in row.exactHitDraws"
                 :key="bucket.hitCount"
                 :class="{ 'has-exact-hits': bucket.draws > 0 }"
                 :title="`${row.name}: ${bucket.draws} draws with exactly ${bucket.hitCount} hits`"
               >
                 {{ bucket.draws.toLocaleString() }}
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </div>
     </section>
 
@@ -284,9 +288,9 @@ function signed(value: number): string {
           <p>Dashed reference line: uniform random Top‑6 expectation.</p>
         </div>
         <div class="strategy-visibility-actions">
-          <button type="button" @click="showTopStrategies">Top 6</button>
-          <button type="button" @click="showAllStrategies">Show all</button>
-          <button type="button" @click="clearStrategies">Clear</button>
+          <UiButton variant="domain" type="button" @click="showTopStrategies">Top 6</UiButton>
+          <UiButton variant="domain" type="button" @click="showAllStrategies">Show all</UiButton>
+          <UiButton variant="domain" type="button" @click="clearStrategies">Clear</UiButton>
         </div>
       </header>
 
@@ -377,35 +381,35 @@ function signed(value: number): string {
         </div>
       </header>
       <div class="prediction-summary-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Strategy</th>
-              <th>Evaluated draws</th>
-              <th>Correct numbers</th>
-              <th>Hits/draw</th>
-              <th>Lift vs random</th>
-              <th>Relative performance</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="(row, index) in strategyRows" :key="row.id">
-              <td>#{{ index + 1 }}</td>
-              <th scope="row">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Rank</TableHead>
+              <TableHead>Strategy</TableHead>
+              <TableHead>Evaluated draws</TableHead>
+              <TableHead>Correct numbers</TableHead>
+              <TableHead>Hits/draw</TableHead>
+              <TableHead>Lift vs random</TableHead>
+              <TableHead>Relative performance</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow v-for="(row, index) in strategyRows" :key="row.id">
+              <TableCell>#{{ index + 1 }}</TableCell>
+              <TableHead scope="row">
                 <i
                   class="strategy-rank-color"
                   :style="{ '--strategy-line-color': row.color }"
                 />
                 {{ row.name }}
-              </th>
-              <td>{{ row.drawCount }}</td>
-              <td>{{ row.hits }}</td>
-              <td>{{ row.average.toFixed(3) }}</td>
-              <td :class="row.lift >= 0 ? 'positive-lift' : 'negative-lift'">
+              </TableHead>
+              <TableCell>{{ row.drawCount }}</TableCell>
+              <TableCell>{{ row.hits }}</TableCell>
+              <TableCell>{{ row.average.toFixed(3) }}</TableCell>
+              <TableCell :class="row.lift >= 0 ? 'positive-lift' : 'negative-lift'">
                 {{ signed(row.lift) }}
-              </td>
-              <td>
+              </TableCell>
+              <TableCell>
                 <div class="effectiveness-meter">
                   <i
                     :style="{
@@ -414,10 +418,10 @@ function signed(value: number): string {
                     }"
                   />
                 </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </div>
     </section>
   </section>

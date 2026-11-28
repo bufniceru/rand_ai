@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
 import { computed } from "vue";
 
 import DataTable from "../components/DataTable.vue";
@@ -79,21 +80,21 @@ const bestName = computed(() =>
       </article>
     </section>
 
-    <article class="chart-card wide"><PlotlyChart :figure="figures.border_group_signatures" /></article>
-    <article class="chart-card wide"><PlotlyChart :figure="figures.border_group_history" /></article>
+    <UiCard as="article" class="chart-card wide"><PlotlyChart :figure="figures.border_group_signatures" /></UiCard>
+    <UiCard as="article" class="chart-card wide"><PlotlyChart :figure="figures.border_group_history" /></UiCard>
     <div class="chart-grid">
-      <article class="chart-card"><PlotlyChart :figure="figures.border_group_transitions" /></article>
-      <article class="chart-card"><PlotlyChart :figure="figures.border_group_sensitivity" /></article>
+      <UiCard as="article" class="chart-card"><PlotlyChart :figure="figures.border_group_transitions" /></UiCard>
+      <UiCard as="article" class="chart-card"><PlotlyChart :figure="figures.border_group_sensitivity" /></UiCard>
     </div>
-    <article class="chart-card wide"><PlotlyChart :figure="figures.border_group_models" /></article>
+    <UiCard as="article" class="chart-card wide"><PlotlyChart :figure="figures.border_group_models" /></UiCard>
 
-    <article class="table-card">
+    <UiCard as="article" class="table-card">
       <h3>Walk-forward model comparison</h3>
       <DataTable :table="analysis.tables.space_group_model_metrics" :searchable="false" />
-    </article>
-    <article class="table-card">
+    </UiCard>
+    <UiCard as="article" class="table-card">
       <h3>Draw-by-draw border groups</h3>
       <DataTable :table="analysis.tables.space_group_history" />
-    </article>
+    </UiCard>
   </section>
 </template>

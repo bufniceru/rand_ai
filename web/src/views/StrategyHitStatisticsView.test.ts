@@ -19,7 +19,7 @@ it("renders draw details, zero-hit strategies, relationship controls, and symmet
   expect(html).toContain("101 evaluated draws");
   expect(html).toContain("Predicted from draw 101.");
   expect(html).toContain("Random baseline");
-  expect(html).toMatch(/<option value="102"[^>]* selected>/);
+  expect(html).toMatch(/<option value="102"[^>]* selected(?:\s[^>]*)?>/);
   expect(html).toContain("Both hit in the same draw");
   expect(html).toContain('aria-label="Freshness and Entropy: 0"');
   expect(html).toContain('aria-label="Entropy and Freshness: 0"');

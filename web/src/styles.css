@@ -140,13 +140,13 @@ button:disabled {
   min-height: 28px;
   padding: 0;
   border-color: rgba(196, 218, 237, 0.46);
-  color: var(--monokai-fg, #eaf4fc);
+  color: var(--viz-fg, #eaf4fc);
   background: rgba(255, 255, 255, 0.08);
   font-size: 12px;
 }
 
 .prediction-toolbar-navigation-slot .reference-buttons button:hover:not(:disabled) {
-  border-color: var(--monokai-cyan, #ffffff);
+  border-color: var(--viz-cyan, #ffffff);
   background: rgba(255, 255, 255, 0.16);
 }
 
@@ -159,12 +159,12 @@ button:disabled {
   min-height: 28px;
   padding: 0 7px;
   border-color: rgba(196, 218, 237, 0.46);
-  color: var(--monokai-muted, #c3d8ea);
+  color: var(--viz-muted, #c3d8ea);
   background: rgba(255, 255, 255, 0.08);
 }
 
 .prediction-toolbar-navigation-slot .prediction-reference-summary strong {
-  color: var(--monokai-yellow, #ffffff);
+  color: var(--viz-yellow, #ffffff);
   font-size: 15px;
 }
 
@@ -494,8 +494,8 @@ button:disabled {
 }
 
 .app-shell > main {
-  --monokai-bg: var(--theme-application-workspaceBackground, #484848);
-  background: var(--monokai-bg);
+  --viz-bg: var(--theme-application-workspaceBackground, #484848);
+  background: var(--viz-bg);
 }
 
 .metric-card,
@@ -2802,7 +2802,7 @@ tbody tr:nth-child(even) {
   background: var(--theme-numbers-candidate);
 }
 
-.possible-draw-state-legend .fixed b {
+.possible-draw-state-legend .number-fixed b {
   border-color: var(--theme-numbers-fixedBorder);
   color: var(--theme-numbers-fixedText);
   background: var(--theme-numbers-fixed);
@@ -2833,11 +2833,11 @@ tbody tr:nth-child(even) {
   gap: 13px;
   padding: 17px;
   overflow: hidden;
-  border: 1px solid var(--monokai-border);
-  border-top: 4px solid var(--monokai-cyan);
+  border: 1px solid var(--viz-border);
+  border-top: 4px solid var(--viz-cyan);
   border-radius: 6px;
-  color: var(--monokai-fg);
-  background: var(--monokai-deep);
+  color: var(--viz-fg);
+  background: var(--viz-deep);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
   font-size: 15px;
   line-height: 1.4;
@@ -2902,7 +2902,7 @@ tbody tr:nth-child(even) {
 }
 
 .prediction-number-tooltip > header > div > span {
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -2910,17 +2910,17 @@ tbody tr:nth-child(even) {
 }
 
 .prediction-number-tooltip > header > div > strong {
-  color: var(--monokai-yellow);
+  color: var(--viz-yellow);
   font-size: 30px;
   line-height: 1;
 }
 
 .prediction-tooltip-count {
   padding: 5px 8px;
-  border: 1px solid color-mix(in srgb, var(--monokai-cyan) 48%, transparent);
+  border: 1px solid color-mix(in srgb, var(--viz-cyan) 48%, transparent);
   border-radius: 999px;
-  color: var(--monokai-cyan);
-  background: color-mix(in srgb, var(--monokai-cyan) 12%, transparent);
+  color: var(--viz-cyan);
+  background: color-mix(in srgb, var(--viz-cyan) 12%, transparent);
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
@@ -2936,19 +2936,19 @@ tbody tr:nth-child(even) {
   display: grid;
   gap: 2px;
   padding: 8px 10px;
-  border: 1px solid var(--monokai-border);
+  border: 1px solid var(--viz-border);
   border-radius: 4px;
-  background: var(--monokai-surface);
+  background: var(--viz-surface);
 }
 
 .prediction-tooltip-metrics span {
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
   font-size: 12px;
   font-weight: 700;
 }
 
 .prediction-tooltip-metrics strong {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
   font-size: 16px;
 }
 
@@ -2957,23 +2957,23 @@ tbody tr:nth-child(even) {
   gap: 5px;
   margin: 0;
   padding: 9px 10px 9px 27px;
-  border: 1px solid var(--monokai-border);
+  border: 1px solid var(--viz-border);
   border-radius: 4px;
-  color: var(--monokai-muted);
-  background: color-mix(in srgb, var(--monokai-surface) 78%, transparent);
+  color: var(--viz-muted);
+  background: color-mix(in srgb, var(--viz-surface) 78%, transparent);
   font-size: 12px;
 }
 
 .prediction-tooltip-details li::marker {
-  color: var(--monokai-cyan);
+  color: var(--viz-cyan);
 }
 
 .prediction-number-tooltip .prediction-tooltip-outcome {
   margin: 0;
   padding: 7px 10px;
-  border-left: 4px solid var(--monokai-yellow);
-  color: var(--monokai-yellow);
-  background: color-mix(in srgb, var(--monokai-yellow) 10%, transparent);
+  border-left: 4px solid var(--viz-yellow);
+  color: var(--viz-yellow);
+  background: color-mix(in srgb, var(--viz-yellow) 10%, transparent);
   font-size: 14px;
   font-weight: 800;
 }
@@ -2985,7 +2985,7 @@ tbody tr:nth-child(even) {
 
 .prediction-tooltip-strategies h3 {
   margin: 0;
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
   font-size: 16px;
 }
 
@@ -3002,7 +3002,7 @@ tbody tr:nth-child(even) {
 
 .prediction-tooltip-strategies li {
   padding-left: 2px;
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
   font-size: 15px;
   font-weight: 700;
 }
@@ -3014,7 +3014,7 @@ tbody tr:nth-child(even) {
 
 .prediction-tooltip-strategies p {
   margin: 0;
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
   font-size: 15px;
 }
 
@@ -3023,18 +3023,18 @@ tbody tr:nth-child(even) {
   flex-wrap: wrap;
   gap: 6px 16px;
   padding-top: 10px;
-  border-top: 1px solid var(--monokai-border);
-  color: var(--monokai-muted);
+  border-top: 1px solid var(--viz-border);
+  color: var(--viz-muted);
   font-size: 12px;
 }
 
 .prediction-number-tooltip kbd {
   padding: 2px 5px;
-  border: 1px solid var(--monokai-border);
+  border: 1px solid var(--viz-border);
   border-bottom-width: 2px;
   border-radius: 3px;
-  color: var(--monokai-fg);
-  background: var(--monokai-surface);
+  color: var(--viz-fg);
+  background: var(--viz-surface);
   font-family: inherit;
   font-size: 11px;
   font-weight: 800;
@@ -3131,10 +3131,10 @@ tbody tr:nth-child(even) {
   display: grid;
   place-items: center;
   padding: 0;
-  border: 1px solid var(--monokai-border, #b8c9d8);
+  border: 1px solid var(--viz-border, #b8c9d8);
   border-radius: 0;
-  color: var(--monokai-muted, #526c85);
-  background: var(--monokai-raised, #f4f8fb);
+  color: var(--viz-muted, #526c85);
+  background: var(--viz-raised, #f4f8fb);
   font-size: 17px;
   font-weight: 900;
   line-height: 1;
@@ -3142,17 +3142,17 @@ tbody tr:nth-child(even) {
 }
 
 .prediction-sidebar-toggle:hover {
-  color: var(--monokai-fg, #173d64);
-  border-color: var(--monokai-cyan, #7398bb);
+  color: var(--viz-fg, #173d64);
+  border-color: var(--viz-cyan, #7398bb);
   background: color-mix(
     in srgb,
-    var(--monokai-cyan, #e8f1f9) 14%,
-    var(--monokai-surface, #f4f8fb)
+    var(--viz-cyan, #e8f1f9) 14%,
+    var(--viz-surface, #f4f8fb)
   );
 }
 
 .prediction-sidebar-toggle:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--monokai-cyan, #3264ad) 36%, transparent);
+  outline: 3px solid color-mix(in srgb, var(--viz-cyan, #3264ad) 36%, transparent);
   outline-offset: 2px;
 }
 
@@ -3832,7 +3832,7 @@ tbody tr:nth-child(even) {
   font-weight: 900;
 }
 
-.possible-number-board .draw-cell.fixed {
+.possible-number-board .draw-cell.number-fixed {
   z-index: 2;
   border: 5px solid var(--theme-numbers-fixedText);
   color: var(--theme-numbers-fixedText);
@@ -3840,7 +3840,7 @@ tbody tr:nth-child(even) {
   box-shadow: 0 0 0 5px var(--theme-numbers-fixedBorder), 0 0 0 9px var(--theme-numbers-fixed);
 }
 
-.possible-number-board .draw-cell.focused:not(.fixed) {
+.possible-number-board .draw-cell.focused:not(.number-fixed) {
   z-index: 2;
   box-shadow: 0 0 0 4px #252636, 0 0 0 8px #f5e9b6;
 }
@@ -3853,11 +3853,11 @@ tbody tr:nth-child(even) {
   border-radius: 50%;
 }
 
-.possible-number-board .draw-cell.lastSeen:not(.fixed) {
+.possible-number-board .draw-cell.lastSeen:not(.number-fixed) {
   box-shadow: 0 0 0 4px #282735, 0 0 0 8px #f6dda0;
 }
 
-.possible-number-board .draw-cell.candidate:not(.fixed) {
+.possible-number-board .draw-cell.candidate:not(.number-fixed) {
   border: 4px solid var(--theme-numbers-candidateBorder);
   color: var(--theme-numbers-candidateText);
   background: var(--theme-numbers-candidate);
@@ -3870,7 +3870,7 @@ tbody tr:nth-child(even) {
   text-decoration: line-through;
 }
 
-.possible-number-board .draw-cell.recommended:not(.fixed, .excluded) {
+.possible-number-board .draw-cell.recommended:not(.number-fixed, .excluded) {
   border: 3px solid #168173;
   color: #074d42;
   background: linear-gradient(#f0fff9, #cceee2);
@@ -8089,42 +8089,39 @@ tbody tr:nth-child(even) {
   }
 }
 
-/* Monokai Pro application theme */
+/* Shared domain visualization colors follow the active appearance. */
 :root {
-  color-scheme: dark;
-  color: #fcfcfa;
-  background: #2d2a2e;
-  --navy: #221f22;
-  --navy-2: #fcfcfa;
-  --blue: #78dce8;
-  --red: #ff6188;
-  --green: #a9dc76;
-  --amber: #ffd866;
-  --surface: #403e41;
-  --surface-muted: #353236;
-  --line: #5b595c;
-  --text-muted: #b7b5b7;
-  --monokai-bg: #2d2a2e;
-  --monokai-deep: #221f22;
-  --monokai-surface: #403e41;
-  --monokai-raised: #49464a;
-  --monokai-border: #5b595c;
-  --monokai-muted: #b7b5b7;
-  --monokai-fg: #fcfcfa;
-  --monokai-pink: #ff6188;
-  --monokai-orange: #fc9867;
-  --monokai-yellow: #ffd866;
-  --monokai-green: #a9dc76;
-  --monokai-cyan: #78dce8;
-  --monokai-purple: #ab9df2;
+  --navy: var(--theme-application-navigation);
+  --navy-2: var(--theme-text-primary);
+  --blue: var(--theme-application-accent);
+  --red: var(--theme-status-error);
+  --green: var(--theme-status-success);
+  --amber: var(--theme-status-warning);
+  --surface: var(--theme-surfaces-primary);
+  --surface-muted: var(--theme-surfaces-muted);
+  --line: var(--theme-surfaces-border);
+  --text-muted: var(--theme-text-muted);
+  --viz-bg: var(--theme-application-background);
+  --viz-deep: var(--theme-surfaces-muted);
+  --viz-surface: var(--theme-surfaces-primary);
+  --viz-raised: var(--theme-surfaces-raised);
+  --viz-border: var(--theme-surfaces-border);
+  --viz-muted: var(--theme-text-muted);
+  --viz-fg: var(--theme-text-primary);
+  --viz-pink: var(--theme-status-error);
+  --viz-orange: var(--theme-charts-series6);
+  --viz-yellow: var(--theme-status-warning);
+  --viz-green: var(--theme-status-success);
+  --viz-cyan: var(--theme-status-info);
+  --viz-purple: var(--theme-status-experimental);
 }
 
 html,
 body,
 #app,
 .app-shell {
-  color: var(--monokai-fg);
-  background: var(--monokai-bg) !important;
+  color: var(--viz-fg);
+  background: var(--viz-bg);
 }
 
 body,
@@ -8134,22 +8131,22 @@ select,
 textarea,
 option,
 output {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
 }
 
 button,
 input,
 select,
 textarea {
-  border-color: var(--monokai-border);
-  background: var(--monokai-surface);
-  accent-color: var(--monokai-yellow);
+  border-color: var(--viz-border);
+  background: var(--viz-surface);
+  accent-color: var(--viz-yellow);
 }
 
 button:hover:not(:disabled),
 select:hover:not(:disabled),
 input:hover:not(:disabled) {
-  border-color: var(--monokai-cyan);
+  border-color: var(--viz-cyan);
 }
 
 button:focus-visible,
@@ -8157,7 +8154,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline-color: var(--monokai-yellow) !important;
+  outline-color: var(--viz-yellow);
 }
 
 button:disabled,
@@ -8168,8 +8165,8 @@ select:disabled {
 }
 
 ::selection {
-  color: var(--monokai-deep);
-  background: var(--monokai-yellow);
+  color: var(--viz-deep);
+  background: var(--viz-yellow);
 }
 
 ::-webkit-scrollbar {
@@ -8178,24 +8175,24 @@ select:disabled {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--monokai-bg);
+  background: var(--viz-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid var(--monokai-bg);
-  background: var(--monokai-border);
+  border: 2px solid var(--viz-bg);
+  background: var(--viz-border);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--monokai-purple);
+  background: var(--viz-purple);
 }
 
 .app-toolbar,
 .status-bar,
 .prediction-workspace-navigation {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-deep);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-deep);
 }
 
 .brand-lockup strong,
@@ -8204,25 +8201,25 @@ select:disabled {
 .prediction-workspace-navigation,
 .prediction-workspace-navigation strong,
 .prediction-workspace-navigation small {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
 }
 
 .toolbar-workspace-tabs button:hover:not(:disabled),
 .prediction-workspace-navigation-buttons button:hover,
 .prediction-workspace-navigation-controls .reference-buttons button:hover:not(:disabled) {
-  background: var(--monokai-raised);
+  background: var(--viz-raised);
 }
 
 .toolbar-workspace-tabs button.active,
 .workspace-tabs button.active,
 .prediction-workspace-navigation-buttons button.active {
-  color: var(--monokai-yellow);
-  border-color: var(--monokai-yellow);
-  background: var(--monokai-surface);
+  color: var(--viz-yellow);
+  border-color: var(--viz-yellow);
+  background: var(--viz-surface);
 }
 
 .toolbar-workspace-tabs button.stale:not(.active) {
-  color: var(--monokai-orange);
+  color: var(--viz-orange);
 }
 
 .workspace-tabs,
@@ -8237,9 +8234,9 @@ select:disabled {
 .draw-editor-shell,
 .draw-portfolio-shell,
 .embedded-workspace-panel {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-bg);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-bg);
 }
 
 .metric-card,
@@ -8292,16 +8289,16 @@ select:disabled {
 .portfolio-backtest-facts article,
 .portfolio-hit-distribution,
 .portfolio-backtest-audit {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-surface);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-surface);
 }
 
 .settings-strategy-family h3 {
-  color: var(--monokai-muted);
-  border-color: var(--monokai-border);
-  border-left-color: var(--family-color, var(--monokai-muted));
-  background: var(--monokai-deep);
+  color: var(--viz-muted);
+  border-color: var(--viz-border);
+  border-left-color: var(--family-color, var(--viz-muted));
+  background: var(--viz-deep);
 }
 
 .table-tools,
@@ -8331,14 +8328,14 @@ select:disabled {
 .strategy-timeline-legend,
 .portfolio-hit-table-wrap thead th,
 .portfolio-audit-table-wrap thead th {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-deep);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-deep);
 }
 
 .eyebrow,
 .guided-workflow-eyebrow {
-  color: var(--monokai-yellow) !important;
+  color: var(--viz-yellow);
 }
 
 .app-shell p,
@@ -8347,7 +8344,7 @@ select:disabled {
 .app-shell .muted,
 .draw-editor-shell p,
 .possible-draw-dialog-shell p {
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
 }
 
 .app-shell h1,
@@ -8362,7 +8359,7 @@ select:disabled {
 .possible-draw-dialog-shell h1,
 .possible-draw-dialog-shell h2,
 .possible-draw-dialog-shell h3 {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
 }
 
 .button.primary,
@@ -8372,9 +8369,9 @@ select:disabled {
 .portfolio-backtest-controls button.primary,
 .portfolio-backtest-audit footer button.primary,
 .efficacy-retest-control button {
-  color: var(--monokai-deep);
-  border-color: var(--monokai-cyan);
-  background: var(--monokai-cyan);
+  color: var(--viz-deep);
+  border-color: var(--viz-cyan);
+  background: var(--viz-cyan);
 }
 
 .button.primary:hover:not(:disabled),
@@ -8383,9 +8380,9 @@ select:disabled {
 .draw-portfolio-results header button:hover,
 .portfolio-backtest-controls button.primary:hover:not(:disabled),
 .efficacy-retest-control button:hover:not(:disabled) {
-  color: var(--monokai-deep);
-  border-color: var(--monokai-yellow);
-  background: var(--monokai-yellow);
+  color: var(--viz-deep);
+  border-color: var(--viz-yellow);
+  background: var(--viz-yellow);
 }
 
 .button.secondary,
@@ -8405,16 +8402,16 @@ select:disabled {
 .strategy-visibility-actions button,
 .portfolio-backtest-controls button,
 .portfolio-backtest-audit footer button {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-raised);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-raised);
 }
 
 .button.danger,
 .portfolio-backtest-controls button.cancel {
-  color: var(--monokai-deep);
-  border-color: var(--monokai-pink);
-  background: var(--monokai-pink);
+  color: var(--viz-deep);
+  border-color: var(--viz-pink);
+  background: var(--viz-pink);
 }
 
 .field-group input,
@@ -8429,9 +8426,9 @@ select:disabled {
 .draw-editor-navigation label input,
 .prediction-coverage-report li input,
 .prediction-color-legend input {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-deep);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-deep);
 }
 
 .number-filter span,
@@ -8463,9 +8460,9 @@ select:disabled {
 .draw-portfolio-results > ol > li,
 .portfolio-backtest-facts article,
 .portfolio-audit-numbers b {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-raised);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-raised);
 }
 
 .prediction-control-tablist button:hover,
@@ -8474,9 +8471,9 @@ select:disabled {
 .prediction-coverage-report li:hover,
 .welcome-recents li button:hover:not(:disabled),
 .welcome-recents li button:focus-visible {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-cyan);
-  background: color-mix(in srgb, var(--monokai-cyan) 14%, var(--monokai-surface));
+  color: var(--viz-fg);
+  border-color: var(--viz-cyan);
+  background: color-mix(in srgb, var(--viz-cyan) 14%, var(--viz-surface));
 }
 
 .prediction-control-tablist button.active,
@@ -8486,25 +8483,25 @@ select:disabled {
 .strategy-setting-option.enabled,
 .strategy-timeline-legend label.selected,
 .number-filter input:checked + span {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-yellow);
-  background: color-mix(in srgb, var(--monokai-yellow) 16%, var(--monokai-surface));
+  color: var(--viz-fg);
+  border-color: var(--viz-yellow);
+  background: color-mix(in srgb, var(--viz-yellow) 16%, var(--viz-surface));
 }
 
 .prediction-control-tablist button.active {
-  color: var(--monokai-deep);
-  background: var(--monokai-yellow);
+  color: var(--viz-deep);
+  background: var(--viz-yellow);
 }
 
 .prediction-color-legend input:checked {
-  border-color: var(--legend-color, var(--monokai-cyan));
-  background: var(--legend-color, var(--monokai-cyan));
+  border-color: var(--legend-color, var(--viz-cyan));
+  background: var(--legend-color, var(--viz-cyan));
 }
 
 .prediction-coverage-report li input:checked,
 .strategy-setting-option.enabled .strategy-setting-check {
-  border-color: var(--monokai-yellow);
-  background: var(--monokai-yellow);
+  border-color: var(--viz-yellow);
+  background: var(--viz-yellow);
 }
 
 .prediction-grid-section .all-predictions-grid,
@@ -8516,27 +8513,27 @@ select:disabled {
 }
 
 .all-predictions-cell > strong {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-surface);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-surface);
 }
 
 .prediction-efficacy-overview thead th,
 .autocorrelation-table-wrap thead th,
 .prediction-summary-table-wrap thead th,
 th {
-  color: var(--monokai-yellow);
-  border-color: var(--monokai-border);
-  background: var(--monokai-deep);
+  color: var(--viz-yellow);
+  border-color: var(--viz-border);
+  background: var(--viz-deep);
 }
 
 td,
 .prediction-efficacy-overview tbody th,
 .hit-distribution-table td,
 .hit-distribution-table tbody th {
-  color: var(--monokai-fg);
-  border-color: var(--monokai-border);
-  background: var(--monokai-surface);
+  color: var(--viz-fg);
+  border-color: var(--viz-border);
+  background: var(--viz-surface);
 }
 
 tbody tr:nth-child(even),
@@ -8544,32 +8541,32 @@ tbody tr:nth-child(even),
 .prediction-summary-table-wrap tbody tr:nth-child(even),
 .hit-distribution-table tbody tr:nth-child(even) td,
 .hit-distribution-table tbody tr:nth-child(even) th {
-  background: var(--monokai-raised);
+  background: var(--viz-raised);
 }
 
 .prediction-efficacy-overview tbody tr:nth-child(even) th,
 .prediction-efficacy-overview thead th:first-child,
 .hit-distribution-table .all-strategies-summary th,
 .hit-distribution-table .all-strategies-summary td {
-  color: var(--monokai-fg);
-  background: color-mix(in srgb, var(--monokai-purple) 20%, var(--monokai-surface));
+  color: var(--viz-fg);
+  background: color-mix(in srgb, var(--viz-purple) 20%, var(--viz-surface));
 }
 
 .warning-banner,
 .space-conversion-note,
 .draw-portfolio-disclaimer,
 .strategy-hit-count.strong {
-  color: var(--monokai-yellow);
-  border-color: var(--monokai-yellow);
-  background: color-mix(in srgb, var(--monokai-yellow) 12%, var(--monokai-surface));
+  color: var(--viz-yellow);
+  border-color: var(--viz-yellow);
+  background: color-mix(in srgb, var(--viz-yellow) 12%, var(--viz-surface));
 }
 
 .error-banner,
 .draw-editor-status.error,
 .draw-portfolio-message.error {
-  color: var(--monokai-pink);
-  border-color: var(--monokai-pink);
-  background: color-mix(in srgb, var(--monokai-pink) 12%, var(--monokai-surface));
+  color: var(--viz-pink);
+  border-color: var(--viz-pink);
+  background: color-mix(in srgb, var(--viz-pink) 12%, var(--viz-surface));
 }
 
 .draw-editor-status.success,
@@ -8577,22 +8574,22 @@ tbody tr:nth-child(even),
 .portfolio-cache-badge,
 .strategy-hit-count.positive,
 .strategy-efficacy-card.is-ahead {
-  color: var(--monokai-green);
-  border-color: var(--monokai-green);
-  background: color-mix(in srgb, var(--monokai-green) 11%, var(--monokai-surface));
+  color: var(--viz-green);
+  border-color: var(--viz-green);
+  background: color-mix(in srgb, var(--viz-green) 11%, var(--viz-surface));
 }
 
 .status-pill.entropy,
 .strategy-efficacy-card.is-tied {
-  color: var(--monokai-cyan);
-  border-color: var(--monokai-cyan);
-  background: color-mix(in srgb, var(--monokai-cyan) 11%, var(--monokai-surface));
+  color: var(--viz-cyan);
+  border-color: var(--viz-cyan);
+  background: color-mix(in srgb, var(--viz-cyan) 11%, var(--viz-surface));
 }
 
 .strategy-efficacy-card.is-behind {
-  color: var(--monokai-pink);
-  border-color: var(--monokai-pink);
-  background: color-mix(in srgb, var(--monokai-pink) 11%, var(--monokai-surface));
+  color: var(--viz-pink);
+  border-color: var(--viz-pink);
+  background: color-mix(in srgb, var(--viz-pink) 11%, var(--viz-surface));
 }
 
 .strategy-efficacy-card > header b,
@@ -8605,8 +8602,8 @@ tbody tr:nth-child(even),
 .portfolio-backtest-progress,
 .portfolio-hit-meter,
 .portfolio-audit-numbers b {
-  color: var(--monokai-fg);
-  background: var(--monokai-deep);
+  color: var(--viz-fg);
+  background: var(--viz-deep);
 }
 
 .analysis-progress-track span,
@@ -8615,16 +8612,16 @@ tbody tr:nth-child(even),
 .effectiveness-meter i,
 .portfolio-backtest-progress i,
 .portfolio-hit-meter i {
-  background: linear-gradient(90deg, var(--monokai-cyan), var(--monokai-green));
+  background: linear-gradient(90deg, var(--viz-cyan), var(--viz-green));
 }
 
 .draw-editor-grid button.selected,
 .draw-editor-circle > button.selected,
 .portfolio-audit-numbers b.matched,
 .number-popup .gap-number-ball {
-  color: var(--monokai-deep);
-  border-color: var(--monokai-green);
-  background: var(--monokai-green);
+  color: var(--viz-deep);
+  border-color: var(--viz-green);
+  background: var(--viz-green);
 }
 
 .draw-editor-grid button.editable.selected,
@@ -8632,39 +8629,39 @@ tbody tr:nth-child(even),
 .draw-portfolio-balls strong,
 .audit-selected-ball,
 .portfolio-audit-numbers.actual b {
-  color: var(--monokai-deep);
-  border-color: var(--monokai-cyan);
-  background: var(--monokai-cyan);
+  color: var(--viz-deep);
+  border-color: var(--viz-cyan);
+  background: var(--viz-cyan);
 }
 
 .highlight-chart-scroll,
 .highlight-chart-header,
 .highlight-chart,
 .prediction-audit-chart-scroll {
-  border-color: var(--monokai-border);
-  background: var(--monokai-surface);
+  border-color: var(--viz-border);
+  background: var(--viz-surface);
 }
 
 svg .axis-label,
 svg .tick-label,
 svg text {
-  fill: var(--monokai-muted);
+  fill: var(--viz-muted);
 }
 
 .legend-red {
-  background: var(--monokai-pink);
+  background: var(--viz-pink);
 }
 
 .legend-blue {
-  background: var(--monokai-cyan);
+  background: var(--viz-cyan);
 }
 
 .legend-orange {
-  background: var(--monokai-orange);
+  background: var(--viz-orange);
 }
 
 .legend-green {
-  background: var(--monokai-green);
+  background: var(--viz-green);
 }
 
 .modal-backdrop,
@@ -8679,19 +8676,19 @@ svg text {
 .welcome-recents li small,
 .welcome-features span,
 .welcome-recents > header > span {
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
 }
 
 .welcome-recents h2,
 .welcome-recents li strong,
 .welcome-recents li button,
 .welcome-card h1 {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
 }
 
 .welcome-features strong,
 .welcome-recents li b {
-  color: var(--monokai-cyan);
+  color: var(--viz-cyan);
 }
 
 .prediction-collapsible-header span,
@@ -8714,7 +8711,7 @@ svg text {
 .strategy-efficacy-card > header span,
 .strategy-efficacy-card dt,
 .strategy-efficacy-card dd small {
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
 }
 
 .prediction-collapsible-header strong,
@@ -8726,35 +8723,35 @@ svg text {
 .prediction-strategy-heading h1,
 .strategy-efficacy-card > header strong,
 .strategy-efficacy-card dd {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
 }
 
 .prediction-strategy-tabs button.active,
 .prediction-color-legend label:has(input:checked),
 .prediction-coverage-report li.selected,
 .prediction-strategy-tabs button.active > span b {
-  color: var(--monokai-fg);
+  color: var(--viz-fg);
 }
 
 .prediction-strategy-family h3 {
-  border-color: var(--monokai-border);
-  border-left-color: var(--family-color, var(--monokai-muted));
+  border-color: var(--viz-border);
+  border-left-color: var(--family-color, var(--viz-muted));
 }
 
 .prediction-efficacy-overview tr.is-ahead td:nth-last-child(-n + 3),
 .strategy-efficacy-card.is-ahead > header b,
 .prediction-strategy-heading > strong {
-  color: var(--monokai-green);
+  color: var(--viz-green);
 }
 
 .prediction-efficacy-overview tr.is-behind td:nth-last-child(-n + 3),
 .strategy-efficacy-card.is-behind > header b {
-  color: var(--monokai-pink);
+  color: var(--viz-pink);
 }
 
 .prediction-efficacy-overview tr.is-tied td:nth-last-child(-n + 3),
 .prediction-efficacy-overview tr.is-pending td:nth-last-child(-n + 3) {
-  color: var(--monokai-cyan);
+  color: var(--viz-cyan);
 }
 
 @media print {
@@ -8995,10 +8992,10 @@ svg text {
   min-width: 580px;
   max-width: none;
   margin: 0 auto;
-  background: var(--monokai-surface);
+  background: var(--viz-surface);
 }
 .circle-number-view h2 span {
-  color: var(--monokai-muted);
+  color: var(--viz-muted);
   font-size: 0.8em;
 }
 

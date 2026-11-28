@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
 import { computed } from "vue";
 import { buildCoOccurrenceModel } from "../lib/coOccurrence";
 import { themeColor, themeRevision } from "../lib/colorTemplates";
@@ -193,55 +194,55 @@ function bandColor(bandId: string): string {
       <article class="autocorrelation-panel">
         <h3>Top co-occurring pairs</h3>
         <div class="autocorrelation-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Pair</th>
-                <th>Count</th>
-                <th>Lift</th>
-                <th>Residual</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="edge in model.edges.slice(0, 28)" :key="edge.pair">
-                <td>{{ edge.rank }}</td>
-                <td>{{ edge.pair }}</td>
-                <td>{{ edge.count }}</td>
-                <td>{{ decimal(edge.lift) }}</td>
-                <td>{{ decimal(edge.residual) }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Rank</TableHead>
+                <TableHead>Pair</TableHead>
+                <TableHead>Count</TableHead>
+                <TableHead>Lift</TableHead>
+                <TableHead>Residual</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="edge in model.edges.slice(0, 28)" :key="edge.pair">
+                <TableCell>{{ edge.rank }}</TableCell>
+                <TableCell>{{ edge.pair }}</TableCell>
+                <TableCell>{{ edge.count }}</TableCell>
+                <TableCell>{{ decimal(edge.lift) }}</TableCell>
+                <TableCell>{{ decimal(edge.residual) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
 
       <article class="autocorrelation-panel">
         <h3>Number hubs</h3>
         <div class="autocorrelation-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>No.</th>
-                <th>Degree</th>
-                <th>Best partner / count</th>
-                <th>Lift</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="node in model.nodes.slice(0, 28)" :key="node.number">
-                <td>{{ node.rank }}</td>
-                <td>{{ node.number }}</td>
-                <td>{{ node.weightedDegree }}</td>
-                <td>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Rank</TableHead>
+                <TableHead>No.</TableHead>
+                <TableHead>Degree</TableHead>
+                <TableHead>Best partner / count</TableHead>
+                <TableHead>Lift</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="node in model.nodes.slice(0, 28)" :key="node.number">
+                <TableCell>{{ node.rank }}</TableCell>
+                <TableCell>{{ node.number }}</TableCell>
+                <TableCell>{{ node.weightedDegree }}</TableCell>
+                <TableCell>
                   {{ node.strongestPartner ?? "n/a" }} /
                   {{ node.strongestPartnerCount }}
-                </td>
-                <td>{{ decimal(node.strongestPartnerLift) }}</td>
-              </tr>
-            </tbody>
-          </table>
+                </TableCell>
+                <TableCell>{{ decimal(node.strongestPartnerLift) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
     </div>
@@ -267,32 +268,32 @@ function bandColor(bandId: string): string {
       <article class="autocorrelation-panel">
         <h3>Top experimental picks</h3>
         <div class="autocorrelation-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>No.</th>
-                <th>Score</th>
-                <th>Avg lift</th>
-                <th>Best partner / count</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Rank</TableHead>
+                <TableHead>No.</TableHead>
+                <TableHead>Score</TableHead>
+                <TableHead>Avg lift</TableHead>
+                <TableHead>Best partner / count</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow
                 v-for="prediction in model.predictions.slice(0, 16)"
                 :key="prediction.number"
               >
-                <td>{{ prediction.rank }}</td>
-                <td>{{ prediction.number }}</td>
-                <td>{{ decimal(prediction.score, 1) }}</td>
-                <td>{{ decimal(prediction.averageLift) }}</td>
-                <td>
+                <TableCell>{{ prediction.rank }}</TableCell>
+                <TableCell>{{ prediction.number }}</TableCell>
+                <TableCell>{{ decimal(prediction.score, 1) }}</TableCell>
+                <TableCell>{{ decimal(prediction.averageLift) }}</TableCell>
+                <TableCell>
                   {{ prediction.strongestPartner ?? "n/a" }} /
                   {{ prediction.strongestPartnerCount }}
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
     </div>
@@ -340,26 +341,26 @@ function bandColor(bandId: string): string {
       <article class="autocorrelation-panel">
         <h3>Lowest co-occurring pairs</h3>
         <div class="autocorrelation-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Pair</th>
-                <th>Count</th>
-                <th>Expected</th>
-                <th>Lift</th>
-                <th>Share</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="edge in lowestEdges" :key="edge.pair">
-                <td>{{ edge.pair }}</td>
-                <td>{{ edge.count }}</td>
-                <td>{{ decimal(edge.expected) }}</td>
-                <td>{{ decimal(edge.lift) }}</td>
-                <td>{{ percent(edge.share) }}</td>
-              </tr>
-            </tbody>
-          </table>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Pair</TableHead>
+                <TableHead>Count</TableHead>
+                <TableHead>Expected</TableHead>
+                <TableHead>Lift</TableHead>
+                <TableHead>Share</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow v-for="edge in lowestEdges" :key="edge.pair">
+                <TableCell>{{ edge.pair }}</TableCell>
+                <TableCell>{{ edge.count }}</TableCell>
+                <TableCell>{{ decimal(edge.expected) }}</TableCell>
+                <TableCell>{{ decimal(edge.lift) }}</TableCell>
+                <TableCell>{{ percent(edge.share) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </article>
     </div>

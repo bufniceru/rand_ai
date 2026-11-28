@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { Badge } from "./ui/badge";
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "./ui/table";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
 import { computed, ref, watch } from "vue";
 import type { TablePayload, TableValue } from "../types";
 
@@ -58,30 +62,31 @@ function formatValue(value: TableValue): string {
     <div v-if="searchable" class="table-tools">
       <label>
         <span>Filter table</span>
-        <input v-model="query" type="search" placeholder="Search visible values">
+        <UiInput v-model="query" type="search" placeholder="Search visible values" />
       </label>
-      <span>{{ filteredRows.length.toLocaleString() }} rows</span>
+      <Badge variant="secondary">{{ filteredRows.length.toLocaleString() }} rows</Badge>
     </div>
     <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th v-for="column in table.columns" :key="column">{{ column }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="(row, rowIndex) in visibleRows" :key="rowIndex">
-            <td v-for="column in table.columns" :key="column">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead v-for="column in table.columns" :key="column">{{ column }}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow v-if="visibleRows.length === 0"><TableCell :colspan="table.columns.length" class="h-24 text-center text-muted-foreground">No matching rows.</TableCell></TableRow>
+          <TableRow v-for="(row, rowIndex) in visibleRows" :key="rowIndex">
+            <TableCell v-for="column in table.columns" :key="column">
               {{ formatValue(row[column]) }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
     </div>
     <div class="pagination">
-      <button :disabled="page === 1" type="button" @click="page -= 1">Previous</button>
+      <UiButton variant="domain" :disabled="page === 1" type="button" @click="page -= 1">Previous</UiButton>
       <span>Page {{ page }} of {{ pageCount }}</span>
-      <button :disabled="page === pageCount" type="button" @click="page += 1">Next</button>
+      <UiButton variant="domain" :disabled="page === pageCount" type="button" @click="page += 1">Next</UiButton>
     </div>
   </section>
 </template>

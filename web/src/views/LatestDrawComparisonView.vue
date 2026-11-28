@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table";
+import { Button as UiButton } from "@/components/ui/button";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
 import { computed, nextTick, ref, watch } from "vue";
 import { strategyColor } from "../lib/strategyColors";
 import type {
@@ -233,7 +236,7 @@ async function printReport(): Promise<void> {
       <section class="latest-draw-report-controls">
         <label>
           <span>Report date</span>
-          <select v-model.number="selectedTargetDrawNumber">
+          <UiSelect v-model.number="selectedTargetDrawNumber">
             <option
               v-for="item in comparisonOptions"
               :key="item.targetDrawNumber"
@@ -241,23 +244,23 @@ async function printReport(): Promise<void> {
             >
               {{ reportOptionLabel(item) }}
             </option>
-          </select>
+          </UiSelect>
         </label>
         <div>
-          <button
+          <UiButton variant="domain"
             type="button"
             :disabled="pdfSaving || printing"
             @click="savePdf"
           >
             {{ pdfSaving ? "Generating PDF…" : "Save PDF" }}
-          </button>
-          <button
+          </UiButton>
+          <UiButton variant="domain"
             type="button"
             :disabled="pdfSaving || printing"
             @click="printReport"
           >
             {{ printing ? "Opening print dialog…" : "Print report" }}
-          </button>
+          </UiButton>
         </div>
         <p v-if="reportActionMessage" role="status">
           {{ reportActionMessage }}
@@ -368,32 +371,32 @@ async function printReport(): Promise<void> {
           </div>
         </header>
         <div class="latest-strategy-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Strategy</th>
-                <th>Predicted six</th>
-                <th>Result</th>
-                <th>Matched</th>
-                <th>Actual numbers missed</th>
-                <th>Historical mean</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="all-strategies-row">
-                <th scope="row">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Strategy</TableHead>
+                <TableHead>Predicted six</TableHead>
+                <TableHead>Result</TableHead>
+                <TableHead>Matched</TableHead>
+                <TableHead>Actual numbers missed</TableHead>
+                <TableHead>Historical mean</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow class="all-strategies-row">
+                <TableHead scope="row">
                   <span>All strategies</span>
                   <small>{{ sortedStrategies.length }} taken into account</small>
-                </th>
-                <td>
+                </TableHead>
+                <TableCell>
                   <span class="all-strategy-summary">
                     {{ totalStrategyHits }} total correct implications
                   </span>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <strong>{{ coveredActualCount }}/6 covered</strong>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <div class="comparison-ball-list compact">
                     <span
                       v-for="item in actualCoverage.filter(row => row.strategies.length)"
@@ -404,8 +407,8 @@ async function printReport(): Promise<void> {
                       {{ item.number }}
                     </span>
                   </div>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <div class="comparison-ball-list compact">
                     <span
                       v-for="item in actualCoverage.filter(row => !row.strategies.length)"
@@ -416,19 +419,19 @@ async function printReport(): Promise<void> {
                     </span>
                     <small v-if="coveredActualCount === 6">None</small>
                   </div>
-                </td>
-                <td>{{ averageHits.toFixed(2) }} hits/draw</td>
-              </tr>
-              <tr
+                </TableCell>
+                <TableCell>{{ averageHits.toFixed(2) }} hits/draw</TableCell>
+              </TableRow>
+              <TableRow
                 v-for="strategy in sortedStrategies"
                 :key="strategy.id"
                 :style="{ '--strategy-color': strategyColor(strategy.id) }"
               >
-                <th scope="row">
+                <TableHead scope="row">
                   <span>{{ strategyFullName(strategy) }}</span>
                   <small>{{ strategy.description }}</small>
-                </th>
-                <td>
+                </TableHead>
+                <TableCell>
                   <div class="comparison-ball-list">
                     <span
                       v-for="number in strategy.predictedNumbers"
@@ -438,8 +441,8 @@ async function printReport(): Promise<void> {
                       {{ number }}
                     </span>
                   </div>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <strong
                     class="strategy-hit-count"
                     :class="{
@@ -449,8 +452,8 @@ async function printReport(): Promise<void> {
                   >
                     {{ strategy.hitCount }}/6
                   </strong>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <div class="comparison-ball-list compact">
                     <span
                       v-for="number in strategy.matchedNumbers"
@@ -461,8 +464,8 @@ async function printReport(): Promise<void> {
                     </span>
                     <small v-if="strategy.matchedNumbers.length === 0">None</small>
                   </div>
-                </td>
-                <td>
+                </TableCell>
+                <TableCell>
                   <div class="comparison-ball-list compact">
                     <span
                       v-for="number in strategy.missedActualNumbers"
@@ -473,11 +476,11 @@ async function printReport(): Promise<void> {
                     </span>
                     <small v-if="strategy.missedActualNumbers.length === 0">None</small>
                   </div>
-                </td>
-                <td>{{ efficacyLabel(strategy) }}</td>
-              </tr>
-            </tbody>
-          </table>
+                </TableCell>
+                <TableCell>{{ efficacyLabel(strategy) }}</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
         </div>
       </section>
     </template>

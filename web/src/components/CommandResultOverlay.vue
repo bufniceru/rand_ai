@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import AppDialog from "./AppDialog.vue";
 import type { CommandResultOverlayState } from "../lib/commands";
 import PlotlyChart from "./PlotlyChart.vue";
 import GapsView from "../views/GapsView.vue";
@@ -7,19 +7,11 @@ import GapsView from "../views/GapsView.vue";
 defineProps<{ state: CommandResultOverlayState }>();
 defineEmits<{ close: [] }>();
 
-const dialog = ref<HTMLElement | null>(null);
-onMounted(() => dialog.value?.focus());
+
 </script>
 
 <template>
-  <section
-    ref="dialog"
-    class="command-result-overlay"
-    role="dialog"
-    aria-modal="true"
-    tabindex="-1"
-    @keydown.esc.stop.prevent="$emit('close')"
-  >
+  <AppDialog :title="state.status === 'ready' ? state.result.title : state.title" content-class="command-result-overlay" @close="$emit('close')">
     <header>
       <div>
         <p class="eyebrow">Command result</p>
@@ -42,7 +34,7 @@ onMounted(() => dialog.value?.focus());
     <article v-else class="command-result-figure">
       <PlotlyChart :figure="state.result.figure" />
     </article>
-  </section>
+  </AppDialog>
 </template>
 
 <style scoped>

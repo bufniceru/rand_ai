@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Checkbox } from "@/components/ui/checkbox";
+import { Button as UiButton } from "@/components/ui/button";
 import { computed, ref, watch } from "vue";
 import { groupStrategiesByFamily } from "../lib/strategyFamilies";
 import {
@@ -80,23 +82,23 @@ function applySelection(): void {
     </header>
 
     <div class="strategy-selection-actions" aria-label="Strategy selection actions">
-      <button
+      <UiButton variant="domain"
         type="button"
         :disabled="busy || selectedCount === plugins.length"
         @click="enableAll"
       >
         Enable all
-      </button>
-      <button
+      </UiButton>
+      <UiButton variant="domain"
         type="button"
         :disabled="busy || selectedCount === 0"
         @click="disableAll"
       >
         Disable all
-      </button>
-      <button type="button" :disabled="busy || !hasChanges" @click="resetSelection">
+      </UiButton>
+      <UiButton variant="domain" type="button" :disabled="busy || !hasChanges" @click="resetSelection">
         Reset
-      </button>
+      </UiButton>
     </div>
 
     <div class="strategy-selection-families">
@@ -115,17 +117,8 @@ function applySelection(): void {
           :key="plugin.id"
           :class="{ enabled: selectedStrategyIds.has(plugin.id) }"
         >
-          <input
-            type="checkbox"
-            :checked="selectedStrategyIds.has(plugin.id)"
-            :disabled="busy"
-            @change="
-              setStrategyEnabled(
-                plugin.id,
-                ($event.target as HTMLInputElement).checked,
-              )
-            "
-          />
+          <Checkbox :model-value="selectedStrategyIds.has(plugin.id)" :disabled="busy" :aria-label="plugin.label"
+            @update:model-value="setStrategyEnabled(plugin.id, $event === true)" />
           <span>{{ plugin.label }}</span>
         </label>
       </section>
@@ -134,13 +127,13 @@ function applySelection(): void {
     <footer>
       <small v-if="hasChanges">Changes are not applied yet.</small>
       <small v-else>Selection is up to date.</small>
-      <button
+      <UiButton variant="domain"
         type="button"
         :disabled="busy || !hasChanges"
         @click="applySelection"
       >
         {{ busy ? "Applying…" : "Apply selection" }}
-      </button>
+      </UiButton>
     </footer>
   </section>
 </template>
@@ -168,12 +161,12 @@ function applySelection(): void {
 
 .strategy-selection-panel > header strong,
 .strategy-selection-panel > header b {
-  color: var(--monokai-fg, #173d64);
+  color: var(--viz-fg, #173d64);
   font-size: 11px;
 }
 
 .strategy-selection-panel small {
-  color: var(--monokai-muted, #687d92);
+  color: var(--viz-muted, #687d92);
   font-size: 9px;
   font-weight: 750;
 }
@@ -187,22 +180,22 @@ function applySelection(): void {
 .strategy-selection-panel button {
   min-height: 30px;
   padding: 5px 7px;
-  border: 1px solid var(--monokai-border, #c8d7e7);
+  border: 1px solid var(--viz-border, #c8d7e7);
   border-radius: 0;
-  color: var(--monokai-fg, #38536f);
-  background: var(--monokai-raised, #eef5fb);
+  color: var(--viz-fg, #38536f);
+  background: var(--viz-raised, #eef5fb);
   font-size: 9px;
   font-weight: 900;
   cursor: pointer;
 }
 
 .strategy-selection-panel button:hover:not(:disabled) {
-  border-color: var(--monokai-cyan, #5f91c2);
+  border-color: var(--viz-cyan, #5f91c2);
 }
 
 .strategy-selection-panel button:focus-visible,
 .strategy-selection-family label:has(input:focus-visible) {
-  outline: 2px solid var(--monokai-yellow, #3264ad);
+  outline: 2px solid var(--viz-yellow, #3264ad);
   outline-offset: 2px;
 }
 
@@ -226,9 +219,9 @@ function applySelection(): void {
 .strategy-selection-family h3 {
   margin: 0;
   padding: 5px 7px 3px;
-  border-bottom: 1px solid var(--monokai-border, #c8d8e7);
+  border-bottom: 1px solid var(--viz-border, #c8d8e7);
   border-left: 4px solid var(--family-color, #496984);
-  color: var(--monokai-muted, #496984);
+  color: var(--viz-muted, #496984);
   font-size: 8px;
   font-weight: 950;
   letter-spacing: 0.07em;
@@ -243,21 +236,21 @@ function applySelection(): void {
   align-items: center;
   gap: 7px;
   padding: 4px 7px;
-  border: 1px solid var(--monokai-border, #d8e4ef);
-  color: var(--monokai-muted, #5b7188);
-  background: var(--monokai-surface, #f5f9fd);
+  border: 1px solid var(--viz-border, #d8e4ef);
+  color: var(--viz-muted, #5b7188);
+  background: var(--viz-surface, #f5f9fd);
   font-size: 9px;
   font-weight: 850;
   cursor: pointer;
 }
 
 .strategy-selection-family label.enabled {
-  border-color: var(--monokai-cyan, #86acd4);
-  color: var(--monokai-fg, #173d64);
+  border-color: var(--viz-cyan, #86acd4);
+  color: var(--viz-fg, #173d64);
   background: color-mix(
     in srgb,
-    var(--monokai-cyan, #d9ebfb) 14%,
-    var(--monokai-surface, #f5f9fd)
+    var(--viz-cyan, #d9ebfb) 14%,
+    var(--viz-surface, #f5f9fd)
   );
 }
 
@@ -265,21 +258,21 @@ function applySelection(): void {
   width: 15px;
   height: 15px;
   margin: 0;
-  accent-color: var(--monokai-yellow, #3479b2);
+  accent-color: var(--viz-yellow, #3479b2);
 }
 
 .strategy-selection-panel > footer {
   position: sticky;
   bottom: 0;
   padding-top: 7px;
-  border-top: 1px solid var(--monokai-border, #d8e2ec);
-  background: var(--monokai-surface, rgba(255, 255, 255, 0.97));
+  border-top: 1px solid var(--viz-border, #d8e2ec);
+  background: var(--viz-surface, rgba(255, 255, 255, 0.97));
 }
 
 .strategy-selection-panel > footer button {
-  color: var(--monokai-deep, #ffffff);
-  border-color: var(--monokai-yellow, #5f91c2);
-  background: var(--monokai-yellow, #3479b2);
+  color: var(--viz-deep, #ffffff);
+  border-color: var(--viz-yellow, #5f91c2);
+  background: var(--viz-yellow, #3479b2);
 }
 
 @media print {

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import AppDialog from "./AppDialog.vue";
+import { Button as UiButton } from "@/components/ui/button";
 import type { DatasetSelection } from "../types";
 
 defineProps<{
@@ -12,8 +14,7 @@ defineEmits<{
 </script>
 
 <template>
-  <div class="modal-backdrop" role="presentation" @click.self="$emit('cancel')">
-    <section class="trust-dialog" role="dialog" aria-modal="true" aria-labelledby="trust-title">
+  <AppDialog title="Trust this pickle file?" content-class="trust-dialog" :busy="false" @close="$emit('cancel')">
       <p class="eyebrow">Security confirmation</p>
       <h2 id="trust-title">Trust this pickle file?</h2>
       <p>
@@ -26,11 +27,10 @@ defineEmits<{
         <div><dt>Location</dt><dd :title="dataset.path">{{ dataset.path }}</dd></div>
       </dl>
       <div class="dialog-actions">
-        <button class="button secondary" type="button" @click="$emit('cancel')">Cancel</button>
-        <button class="button danger" type="button" @click="$emit('confirm')">
+        <UiButton variant="domain" class="button secondary" type="button" @click="$emit('cancel')">Cancel</UiButton>
+        <UiButton variant="domain" class="button danger" type="button" @click="$emit('confirm')">
           I trust this file — analyze
-        </button>
+        </UiButton>
       </div>
-    </section>
-  </div>
+  </AppDialog>
 </template>

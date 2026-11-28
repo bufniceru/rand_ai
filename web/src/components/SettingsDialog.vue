@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from "vue";
+import { Badge } from "./ui/badge";
+import { Checkbox } from "./ui/checkbox";
+import AppDialog from "./AppDialog.vue";
+import { Button as UiButton } from "@/components/ui/button";
+import { Input as UiInput } from "@/components/ui/input";
+import { NativeSelect as UiSelect } from "@/components/ui/native-select";
+import { computed, ref } from "vue";
 import { groupStrategiesByFamily } from "../lib/strategyFamilies";
 import type { StrategyId, StrategyPlugin } from "../types";
 
@@ -24,7 +30,6 @@ const emit = defineEmits<{
   ];
 }>();
 
-const dialog = ref<HTMLElement | null>(null);
 const selectedStrategyIds = ref<Set<StrategyId>>(
   new Set(props.enabledStrategyIds),
 );
@@ -162,24 +167,11 @@ function applyBorderSpace(): void {
   }
 }
 
-onMounted(() => dialog.value?.focus());
+
 </script>
 
 <template>
-  <div
-    class="modal-backdrop"
-    role="presentation"
-    @click.self="!saving && emit('cancel')"
-  >
-    <section
-      ref="dialog"
-      class="settings-dialog"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-title"
-      tabindex="-1"
-      @keydown.esc="!saving && emit('cancel')"
-    >
+  <AppDialog title="Settings" content-class="settings-dialog" :busy="saving" @close="emit('cancel')">
       <header class="settings-dialog-heading">
         <div>
           <p class="eyebrow">Application settings</p>
@@ -189,7 +181,7 @@ onMounted(() => dialog.value?.focus());
             prediction strategies that are calculated.
           </p>
         </div>
-        <strong>{{ selectedCount }} of {{ plugins.length }} enabled</strong>
+        <Badge variant="secondary">{{ selectedCount }} of {{ plugins.length }} enabled</Badge>
       </header>
 
       <section class="settings-display-section">
@@ -199,14 +191,13 @@ onMounted(() => dialog.value?.focus());
         </div>
         <label class="settings-number-field">
           <span>Draw count</span>
-          <input
+          <UiInput
             v-model.number="selectedLastSeenDrawCount"
             :max="maxLastSeenDrawCount"
             min="1"
             type="number"
             :disabled="saving"
-            @change="selectedLastSeenDrawCount = normalizedLastSeenDrawCount()"
-          >
+            @change="selectedLastSeenDrawCount = normalizedLastSeenDrawCount()" />
         </label>
       </section>
 
@@ -221,18 +212,17 @@ onMounted(() => dialog.value?.focus());
         <div class="settings-border-fields">
           <label class="settings-number-field">
             <span>Border space</span>
-            <input
+            <UiInput
               v-model.number="selectedBorderSpace"
               min="0"
               max="43"
               type="number"
               :disabled="saving"
-              @change="applyBorderSpace"
-            >
+              @change="applyBorderSpace" />
           </label>
           <label class="settings-number-field">
             <span>Predicted groups</span>
-            <select v-model="selectedTargetGroupCount" :disabled="saving">
+            <UiSelect v-model="selectedTargetGroupCount" :disabled="saving">
               <option :value="null">Automatic</option>
               <option
                 v-for="groupCount in groupCountChoices"
@@ -242,7 +232,7 @@ onMounted(() => dialog.value?.focus());
               >
                 {{ groupCount }} {{ groupCount === 1 ? "group" : "groups" }}
               </option>
-            </select>
+            </UiSelect>
           </label>
         </div>
       </section>
@@ -252,33 +242,33 @@ onMounted(() => dialog.value?.focus());
           <strong>Appearance</strong>
           <small>Customize every application, chart, strategy, and component color.</small>
         </div>
-        <button
+        <UiButton variant="domain"
           class="button secondary"
           type="button"
           :disabled="saving"
           @click="emit('appearance')"
         >
           Color templates…
-        </button>
+        </UiButton>
       </section>
 
       <div class="settings-selection-actions">
-        <button
+        <UiButton variant="domain"
           class="button secondary"
           type="button"
           :disabled="saving || selectedCount === plugins.length"
           @click="enableAll"
         >
           Enable all
-        </button>
-        <button
+        </UiButton>
+        <UiButton variant="domain"
           class="button secondary"
           type="button"
           :disabled="saving || selectedCount === 0"
           @click="disableAll"
         >
           Disable all
-        </button>
+        </UiButton>
       </div>
 
       <div class="strategy-settings-families">
@@ -299,18 +289,8 @@ onMounted(() => dialog.value?.focus());
               class="strategy-setting-option"
               :class="{ enabled: selectedStrategyIds.has(plugin.id) }"
             >
-              <input
-                type="checkbox"
-                :checked="selectedStrategyIds.has(plugin.id)"
-                :disabled="saving"
-                @change="
-                  setStrategyEnabled(
-                    plugin.id,
-                    ($event.target as HTMLInputElement).checked,
-                  )
-                "
-              >
-              <span class="strategy-setting-check" aria-hidden="true" />
+              <Checkbox :model-value="selectedStrategyIds.has(plugin.id)" :disabled="saving" :aria-label="plugin.label"
+                @update:model-value="setStrategyEnabled(plugin.id, $event === true)" />
               <span>
                 <strong>{{ plugin.label }}</strong>
                 <small>{{ strategyDescriptions[plugin.id] }}</small>
@@ -326,15 +306,15 @@ onMounted(() => dialog.value?.focus());
       </p>
 
       <footer class="dialog-actions">
-        <button
+        <UiButton variant="domain"
           class="button secondary"
           type="button"
           :disabled="saving"
           @click="emit('cancel')"
         >
           Cancel
-        </button>
-        <button
+        </UiButton>
+        <UiButton variant="domain"
           class="button primary"
           type="button"
           :disabled="saving"
@@ -347,8 +327,7 @@ onMounted(() => dialog.value?.focus());
           )"
         >
           {{ saving ? "Saving…" : "Save settings" }}
-        </button>
+        </UiButton>
       </footer>
-    </section>
-  </div>
+  </AppDialog>
 </template>

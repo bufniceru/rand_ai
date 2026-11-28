@@ -1,20 +1,12 @@
 import { createApp } from "vue";
 import App from "./App.vue";
-import "./styles.css";
-import {
-  initializeColorTemplateRuntime,
-  setActiveColorTemplate,
-  validateColorTemplate,
-} from "./lib/colorTemplates";
+import "./design-system.css";
+import { initializeColorTemplateRuntime } from "./lib/colorTemplates";
+import { initializeAppearance } from "./lib/appearance";
 
 async function bootstrap(): Promise<void> {
   initializeColorTemplateRuntime();
-  try {
-    const stored = await window.randAiDesktop?.getColorTemplate();
-    if (stored) setActiveColorTemplate(validateColorTemplate(stored).template);
-  } catch (error) {
-    console.warn("Could not restore the saved color template:", error);
-  }
+  await initializeAppearance();
   createApp(App).mount("#app");
 }
 

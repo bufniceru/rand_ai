@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button as UiButton } from "@/components/ui/button";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { buildLastSeenGapModel } from "../lib/lastSeenGap";
 import type { HistoryDraw } from "../types";
@@ -335,7 +336,7 @@ onBeforeUnmount(clearLongPressTimer);
       <section class="number-popup">
         <p>Selected gap</p>
         <strong>{{ selectedGap }}</strong>
-        <button type="button" @click="selectedGap = null">Close</button>
+        <UiButton variant="domain" type="button" @click="selectedGap = null">Close</UiButton>
       </section>
     </div>
 
@@ -355,7 +356,7 @@ onBeforeUnmount(clearLongPressTimer);
           >{{ number }}</span>
         </div>
         <span v-else>No numbers have this gap.</span>
-        <button type="button" @click="gapNumbersPopup = null">Close</button>
+        <UiButton variant="domain" type="button" @click="gapNumbersPopup = null">Close</UiButton>
       </section>
     </div>
   </section>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
 import { computed } from "vue";
 import DataTable from "../components/DataTable.vue";
 import PlotlyChart from "../components/PlotlyChart.vue";
@@ -23,26 +24,26 @@ const summary = computed(() => summaryLookup(props.analysis));
       <p>Structure, composition, and combination coverage for the active dataset.</p>
     </header>
     <div class="metric-grid">
-      <article class="metric-card">
+      <UiCard as="article" class="metric-card">
         <span>Draws</span>
         <strong>{{ analysis.dataset.drawCount.toLocaleString() }}</strong>
-      </article>
-      <article class="metric-card">
+      </UiCard>
+      <UiCard as="article" class="metric-card">
         <span>Unique combinations</span>
         <strong>{{ (summary.get("unique_combinations") ?? 0).toLocaleString() }}</strong>
-      </article>
-      <article class="metric-card">
+      </UiCard>
+      <UiCard as="article" class="metric-card">
         <span>Repeated draws</span>
         <strong>{{ (summary.get("repeated_draws") ?? 0).toLocaleString() }}</strong>
-      </article>
-      <article class="metric-card">
+      </UiCard>
+      <UiCard as="article" class="metric-card">
         <span>Heavy-analysis sample</span>
         <strong>{{ analysis.dataset.sampleSize.toLocaleString() }}</strong>
-      </article>
+      </UiCard>
     </div>
     <div class="chart-grid">
-      <article class="chart-card"><PlotlyChart :figure="figures.draw_sum_distribution" /></article>
-      <article class="chart-card"><PlotlyChart :figure="figures.draw_composition" /></article>
+      <UiCard as="article" class="chart-card"><PlotlyChart :figure="figures.draw_sum_distribution" /></UiCard>
+      <UiCard as="article" class="chart-card"><PlotlyChart :figure="figures.draw_composition" /></UiCard>
     </div>
     <details class="table-card">
       <summary>Overview statistics · complete descriptive table</summary>

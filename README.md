@@ -36,6 +36,17 @@ The Electron shell invokes `rand-ai-gui-bridge` with the project virtual
 environment. Set `RAND_AI_PYTHON` to a different Python executable when
 needed.
 
+### UI components and appearance
+
+The renderer uses shadcn-vue primitives with Tailwind CSS. Shared components
+live in `web/src/components/ui`; `web/src/design-system.css` defines the compact
+desktop layout and maps the existing domain colors into the component theme.
+The sidebar replaces workspace and report navigation tabs. Use the header
+appearance selector for Light, Dark, or the saved Custom template.
+
+Run `npm test` and `npm run build` from `web` to verify renderer changes.
+Portable executable packaging is handled by Jenkins.
+
 ### Application documentation
 
 The [Sphinx application guide](docs/app/index.md) covers installation, desktop

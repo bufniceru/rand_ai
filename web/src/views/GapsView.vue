@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Card as UiCard } from "@/components/ui/card";
 import { computed } from "vue";
 import DataTable from "../components/DataTable.vue";
 import PlotlyChart from "../components/PlotlyChart.vue";
@@ -51,22 +52,22 @@ const mostFrequentGap = computed(() =>
     </header>
 
     <div class="metric-grid">
-      <article class="metric-card">
+      <UiCard as="article" class="metric-card">
         <span>Gap range</span>
         <strong>0–{{ maximumGap }}</strong>
-      </article>
-      <article class="metric-card">
+      </UiCard>
+      <UiCard as="article" class="metric-card">
         <span>Total number hits</span>
         <strong>{{ totalHits.toLocaleString() }}</strong>
-      </article>
-      <article class="metric-card">
+      </UiCard>
+      <UiCard as="article" class="metric-card">
         <span>Most frequent gap</span>
         <strong>{{ Number(mostFrequentGap?.gap ?? 0) }}</strong>
-      </article>
-      <article class="metric-card">
+      </UiCard>
+      <UiCard as="article" class="metric-card">
         <span>Hits at that gap</span>
         <strong>{{ Number(mostFrequentGap?.hits ?? 0).toLocaleString() }}</strong>
-      </article>
+      </UiCard>
     </div>
 
     <aside class="warning-banner">
@@ -78,20 +79,20 @@ const mostFrequentGap = computed(() =>
       in percentage points. Hover for opportunity counts, especially at sparse gaps.
     </aside>
 
-    <article class="chart-card wide">
+    <UiCard as="article" class="chart-card wide">
       <PlotlyChart :figure="figures.freshness_gap_distribution" />
-    </article>
+    </UiCard>
 
-    <article class="chart-card wide">
+    <UiCard as="article" class="chart-card wide">
       <PlotlyChart :figure="figures.freshness_gap_hit_rate" />
-    </article>
+    </UiCard>
 
-    <article class="table-card">
+    <UiCard as="article" class="table-card">
       <h3>Exact gap statistics</h3>
       <DataTable
         :table="table"
         :searchable="false"
       />
-    </article>
+    </UiCard>
   </section>
 </template>

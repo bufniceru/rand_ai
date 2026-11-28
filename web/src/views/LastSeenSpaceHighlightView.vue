@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Button as UiButton } from "@/components/ui/button";
 import { computed, onBeforeUnmount, ref } from "vue";
 import { buildLastSeenGapModel } from "../lib/lastSeenGap";
 import { buildLastSeenSpaceModel } from "../lib/lastSeenSpace";
@@ -344,7 +345,7 @@ onBeforeUnmount(clearLongPressTimer);
         <p>Selected Rand AI space</p>
         <strong>{{ selectedSpace }}</strong>
         <span>PyLotto difference {{ selectedSpace + 1 }}</span>
-        <button type="button" @click="selectedSpace = null">Close</button>
+        <UiButton variant="domain" type="button" @click="selectedSpace = null">Close</UiButton>
       </section>
     </div>
   </section>

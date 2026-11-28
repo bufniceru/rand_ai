@@ -278,7 +278,7 @@ export function validateColorTemplate(
     if (!isHexColor(color)) {
       throw new Error(`Color token ${id} must use #RRGGBB or #RRGGBBAA.`);
     }
-    if (known.has(id)) supplied[id] = normalizeHexColor(color);
+    if (known.has(id) || id.startsWith("advanced.css.")) supplied[id] = normalizeHexColor(color);
     else unknown.push(id);
   }
 
@@ -326,7 +326,23 @@ function applyTemplateToDocument(template: ColorTemplate): void {
     );
   }
   root.dataset.colorTemplate = template.name;
-  root.style.colorScheme = "light dark";
+  const value = (id: string) => template.colors[id] ?? definitionsById.get(id)!.defaultValue;
+  const semantic: Record<string, string> = {
+    background: "application.background", foreground: "text.primary",
+    card: "surfaces.primary", "card-foreground": "text.primary",
+    popover: "surfaces.primary", "popover-foreground": "text.primary",
+    primary: "controls.primary", "primary-foreground": "text.inverse",
+    secondary: "surfaces.muted", "secondary-foreground": "text.primary",
+    muted: "surfaces.muted", "muted-foreground": "text.muted",
+    accent: "surfaces.raised", "accent-foreground": "text.primary",
+    destructive: "status.error", border: "surfaces.border",
+    input: "controls.border", ring: "controls.focus",
+  };
+  for (const [name, id] of Object.entries(semantic)) root.style.setProperty(`--${name}`, value(id));
+  root.style.setProperty("--destructive-foreground", contrastRatio(value("status.error"), "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#171717");
+  const dark = contrastRatio(value("application.background"), "#FFFFFF") > 4.5;
+  root.classList.toggle("dark", dark);
+  root.style.colorScheme = dark ? "dark" : "light";
 }
 
 export function setActiveColorTemplate(template: ColorTemplate): void {
@@ -429,7 +445,13 @@ export function initializeColorTemplateRuntime(): void {
   if (typeof document === "undefined") return;
   [...document.styleSheets].forEach((sheet, sheetIndex) => {
     try {
-      [...sheet.cssRules].forEach((rule, ruleIndex) => discoverRuleColors(rule, `${sheetIndex}.${ruleIndex}`));
+      [...sheet.cssRules].forEach((rule, ruleIndex) => {
+        // New primitives use named tokens. Discover only legacy domain styles,
+        // so Tailwind utilities retain their intended colors.
+        if ((rule as CSSRule & { name?: string }).name === "legacy") {
+          discoverRuleColors(rule, `${sheetIndex}.${ruleIndex}`);
+        }
+      });
     } catch {
       // Cross-origin stylesheets are intentionally left untouched.
     }
